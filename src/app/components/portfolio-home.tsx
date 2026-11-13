@@ -3,12 +3,14 @@
 import Link from "next/link";
 import Lenis from "lenis";
 import { motion, type Variants } from "framer-motion";
-import { useEffect, useMemo, useState, type MouseEvent } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { Home, Layers, FolderKanban, Mail, Brain } from "lucide-react";
 import { HeroOverlay } from "./hero-overlay";
 import { ProjectSection } from "./project-section";
 import { ContactForm } from "./contact-form";
-import { PageParticlesBackground } from "./page-particles-background";
+import { AuroraBackground } from "./aurora-background";
+import { IntroCurtain } from "./intro-curtain";
+import { CursorFollower, RevealHeading, ScrollProgress, SectionDivider, SpotCard, TechMarquee } from "./motion-extras";
 import { TechHub3D } from "./tech-hub-3d";
 import { ThinkingProcessLoop } from "./thinking-process-loop";
 
@@ -45,28 +47,6 @@ const NAV_ITEMS = [
 ] as const;
 
 type SectionId = (typeof NAV_ITEMS)[number]["id"];
-
-function FlipHeading({ text }: { text: string }) {
-  const chars = useMemo(() => text.split(""), [text]);
-
-  return (
-    <h2 className="text-[1.9rem] font-black tracking-tight text-white sm:text-4xl md:text-[2.5rem]">
-      {chars.map((char, index) => (
-        <motion.span
-          key={`${char}-${index}`}
-          className="inline-block"
-          initial={{ rotateX: -90, y: 18, opacity: 0 }}
-          whileInView={{ rotateX: 0, y: 0, opacity: 1 }}
-          viewport={{ once: true, amount: 0.8 }}
-          transition={{ duration: 0.45, delay: index * 0.025, ease: "easeOut" }}
-          style={{ transformOrigin: "50% 100%" }}
-        >
-          {char === " " ? "\u00A0" : char}
-        </motion.span>
-      ))}
-    </h2>
-  );
-}
 
 export function PortfolioHome() {
   const [activeSection, setActiveSection] = useState<SectionId>("hero");
@@ -153,16 +133,19 @@ export function PortfolioHome() {
   }, []);
 
   return (
-    <main className="relative isolate overflow-x-clip bg-black text-zinc-100">
+    <main className="relative isolate overflow-x-clip bg-[#050507] text-zinc-100">
+      <IntroCurtain />
+      <ScrollProgress />
+      <CursorFollower />
       <div className="pointer-events-none fixed inset-0 z-0">
-        <PageParticlesBackground />
+        <AuroraBackground />
       </div>
       <div className="noise-overlay pointer-events-none fixed inset-0 z-40 opacity-30" />
 
       <div className="relative z-10">
         <header className="pointer-events-none fixed inset-x-0 top-2.5 z-50 flex justify-center px-2 sm:top-4 sm:px-4">
           <div className="pointer-events-auto max-w-full overflow-x-auto">
-            <nav className="inline-flex min-w-max items-center gap-1 rounded-full border border-white/15 bg-black/45 p-1 backdrop-blur-2xl sm:p-1.5">
+            <nav className="inline-flex min-w-max items-center gap-1 rounded-full border border-white/20 bg-black/55 p-1 backdrop-blur-2xl sm:p-1.5 glass-2026">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
               const Icon = item.icon;
@@ -196,11 +179,15 @@ export function PortfolioHome() {
           id="hero"
           className="relative flex min-h-[100svh] w-full scroll-mt-24 items-center justify-center overflow-hidden px-4 pb-10 pt-16 sm:px-8 sm:pt-10"
         >
-          <div className="pointer-events-none absolute inset-0 z-[1] bg-black/35" />
+          <div className="gradient-mesh" aria-hidden />
           <HeroOverlay />
         </section>
 
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-20 px-4 pb-16 pt-12 sm:px-6 md:gap-28 md:px-10 md:pt-16">
+        <TechMarquee />
+
+        <SectionDivider />
+
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-20 px-4 pb-16 pt-20 sm:px-6 md:gap-28 md:px-10 md:pt-28">
           <motion.section
             id="tools"
             className="scroll-mt-24 space-y-7"
@@ -216,7 +203,7 @@ export function PortfolioHome() {
 
               <motion.div variants={itemVariant} className="order-1 lg:order-2">
                 <div className="mt-4">
-                  <FlipHeading text="Tech Stack &amp; Tools" />
+                  <RevealHeading text="Tech Stack & Tools" accent="Stack" />
                   <p className="mt-3 w-full text-sm text-zinc-400 sm:text-base md:max-w-none">
                     The technologies I work with to turn ideas into working web applications, always learning
                     and steadily improving.
@@ -224,7 +211,7 @@ export function PortfolioHome() {
                 </div>
 
                 <div className="mt-5 grid gap-3">
-                  <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 backdrop-blur-xl">
+                  <SpotCard className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 backdrop-blur-xl">
                     <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">
                       Frontend & UX
                     </p>
@@ -234,8 +221,8 @@ export function PortfolioHome() {
                       fast, structured web experiences, and try to keep designs clean, accessible,
                       and easy to navigate.
                     </p>
-                  </div>
-                  <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 backdrop-blur-xl">
+                  </SpotCard>
+                  <SpotCard className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 backdrop-blur-xl">
                     <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">
                       Backend & DevOps
                     </p>
@@ -245,8 +232,8 @@ export function PortfolioHome() {
                       and utilities. I use Docker to keep environments consistent and GitHub for
                       version control and collaboration.
                     </p>
-                  </div>
-                  <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 backdrop-blur-xl">
+                  </SpotCard>
+                  <SpotCard className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 backdrop-blur-xl">
                     <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">
                       Dev Tools I Rely On
                     </p>
@@ -255,7 +242,7 @@ export function PortfolioHome() {
                       transfers, and PuTTY for remote server access: small tools that quietly keep
                       development moving.
                     </p>
-                  </div>
+                  </SpotCard>
                 </div>
               </motion.div>
             </div>
@@ -264,7 +251,11 @@ export function PortfolioHome() {
           <ThinkingProcessLoop />
         </div>
 
+        <SectionDivider />
+
         <ProjectSection />
+
+        <SectionDivider />
 
         <ContactForm />
 

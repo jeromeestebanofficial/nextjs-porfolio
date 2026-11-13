@@ -395,7 +395,10 @@ function ProjectCard({
   const imageParallaxY = useTransform(rotateX, [-5, 5], [10, -10]);
 
   useEffect(() => {
-    setStackSources((project.images ?? []).slice(0, 3));
+    const id = window.setTimeout(() => {
+      setStackSources((project.images ?? []).slice(0, 3));
+    }, 0);
+    return () => window.clearTimeout(id);
   }, [project.images, project.title]);
 
   const handleMove = (event: MouseEvent<HTMLElement>) => {

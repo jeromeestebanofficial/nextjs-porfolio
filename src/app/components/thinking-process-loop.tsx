@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
+  AnimatePresence,
   motion,
   useInView,
   useMotionValue,
@@ -10,6 +11,8 @@ import {
   useTransform,
 } from "framer-motion";
 import { Cpu, DatabaseZap, Eye, Layers3, CornerLeftUp } from "lucide-react";
+import { RevealHeading } from "./motion-extras";
+import { MORPH_SEQUENCE } from "./morph-shapes";
 
 type Step = {
   id: "observe" | "visualize" | "gather" | "action";
@@ -24,7 +27,7 @@ function useTypewriter(text: string, active: boolean, speedMs = 16) {
 
   useEffect(() => {
     if (!active) return;
-    setCount(0);
+    const id = window.setTimeout(() => setCount(0), 0);
     let raf = 0;
     let last = 0;
 
@@ -39,7 +42,10 @@ function useTypewriter(text: string, active: boolean, speedMs = 16) {
     };
 
     raf = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(raf);
+    return () => {
+      window.clearTimeout(id);
+      window.cancelAnimationFrame(raf);
+    };
   }, [active, speedMs, text.length]);
 
   return text.slice(0, count);
@@ -86,15 +92,94 @@ function MagneticIcon({
   );
 }
 
+/** One glyph that morphs into a different shape for each step as it scrolls into focus. */
+function MorphGlyph({ steps, active }: { steps: Step[]; active: number }) {
+  const step = steps[active];
+  const Icon = step.Icon;
+
+  return (
+    <div className="flex items-center gap-5 rounded-3xl border border-white/10 bg-white/5 p-4 backdrop-blur-xl">
+      <div className="relative h-24 w-24 shrink-0">
+        <svg viewBox="-50 -50 100 100" className="h-full w-full overflow-visible" aria-hidden>
+          <defs>
+            <linearGradient id="thinking-glyph" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#22d3ee" />
+              <stop offset="55%" stopColor="#8b5cf6" />
+              <stop offset="100%" stopColor="#e879f9" />
+            </linearGradient>
+          </defs>
+          <motion.path
+            fill="url(#thinking-glyph)"
+            initial={false}
+            animate={{ d: MORPH_SEQUENCE[active % MORPH_SEQUENCE.length], rotate: active * 90 }}
+            transition={{ type: "spring", stiffness: 90, damping: 14 }}
+          />
+        </svg>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={step.id}
+            initial={{ opacity: 0, scale: 0.4, rotate: -40 }}
+            animate={{ opacity: 1, scale: 1, rotate: 0 }}
+            exit={{ opacity: 0, scale: 0.4, rotate: 40 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
+            className="absolute inset-0 grid place-items-center"
+          >
+            <Icon size={26} className="text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]" />
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      <div className="min-w-0">
+        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">
+          Step 0{active + 1} / 0{steps.length}
+        </p>
+        <div className="relative mt-1 h-9 overflow-hidden">
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.p
+              key={step.id}
+              initial={{ y: "100%", opacity: 0 }}
+              animate={{ y: "0%", opacity: 1 }}
+              exit={{ y: "-100%", opacity: 0 }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              className="display-font text-2xl font-bold text-white"
+            >
+              {step.title}
+            </motion.p>
+          </AnimatePresence>
+        </div>
+        <div className="mt-2 flex gap-1.5">
+          {steps.map((item, index) => (
+            <motion.span
+              key={item.id}
+              animate={{ width: index === active ? 28 : 8, opacity: index === active ? 1 : 0.35 }}
+              transition={{ type: "spring", stiffness: 260, damping: 22 }}
+              className="h-1.5 rounded-full bg-cyan-300"
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function StepCard({
   step,
   index,
+  onActive,
 }: {
   step: Step;
   index: number;
+  onActive: (index: number) => void;
 }) {
   const ref = useRef<HTMLDivElement | null>(null);
   const inView = useInView(ref, { amount: 0.55, margin: "-10% 0px -20% 0px" });
+  const focused = useInView(ref, { margin: "-42% 0px -42% 0px" });
+
+  useEffect(() => {
+    if (focused) {
+      onActive(index);
+    }
+  }, [focused, index, onActive]);
   const typed = useTypewriter(step.description, inView, 14);
 
   const side = index % 2 === 0 ? "left" : "right";
@@ -211,6 +296,7 @@ export function ThinkingProcessLoop() {
 
   const pulseY = useTransform(scrollYProgress, [0, 1], ["6%", "92%"]);
   const pulseOpacity = useTransform(scrollYProgress, [0, 0.1, 0.9, 1], [0, 1, 1, 0]);
+  const [activeStep, setActiveStep] = useState(0);
 
   const steps: Step[] = useMemo(
     () => [
@@ -258,12 +344,12 @@ export function ThinkingProcessLoop() {
             <span className="h-1.5 w-1.5 rounded-full bg-violet-300/90" />
             How I Think
           </div>
-          <h2 className="text-[1.9rem] font-black tracking-tight text-white sm:text-4xl md:text-[2.5rem]">
-            How I Think
-          </h2>
+          <RevealHeading text="How I Think" accent="Think" />
           <p className="max-w-xl text-sm text-zinc-400 sm:text-base">
             I like to slow down just enough to understand the real problem, then move quickly and iteratively toward something that works and feels right.
           </p>
+
+          <MorphGlyph steps={steps} active={activeStep} />
 
           <div className="mt-4 grid gap-3 text-sm text-zinc-200">
             <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 backdrop-blur-xl">
@@ -310,7 +396,7 @@ export function ThinkingProcessLoop() {
 
           <div className="mt-2 space-y-4 lg:space-y-6">
             {steps.map((step, index) => (
-              <StepCard key={step.id} step={step} index={index} />
+              <StepCard key={step.id} step={step} index={index} onActive={setActiveStep} />
             ))}
           </div>
 

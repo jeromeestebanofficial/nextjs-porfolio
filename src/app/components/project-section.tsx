@@ -14,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { RevealHeading } from "./motion-extras";
 
 type ProjectItem = {
   title: string;
@@ -244,8 +245,11 @@ function PreviewPane({ project }: { project: ProjectItem }) {
   const [hoveredStackIndex, setHoveredStackIndex] = useState<number | null>(null);
 
   useEffect(() => {
-    setStackSources((project.previewImages ?? []).slice(0, 3));
-    setHoveredStackIndex(null);
+    const id = window.setTimeout(() => {
+      setStackSources((project.previewImages ?? []).slice(0, 3));
+      setHoveredStackIndex(null);
+    }, 0);
+    return () => window.clearTimeout(id);
   }, [project.previewImages, project.title]);
 
   const visibleSlides = stackSources.filter((item): item is string => Boolean(item));
@@ -428,9 +432,9 @@ function StickyCard({
           </div>
         </div>
 
-        <div className="relative z-10">
+        <motion.div layoutId={`d-preview-${project.title}`} className="relative z-10 rounded-2xl">
           <PreviewPane project={project} />
-        </div>
+        </motion.div>
       </motion.article>
     </div>
   );
@@ -456,7 +460,9 @@ function MobileCard({ project, onOpen }: { project: ProjectItem; onOpen: () => v
           </a>
         ) : null}
       </div>
-      <PreviewPane project={project} />
+      <motion.div layoutId={`m-preview-${project.title}`} className="rounded-2xl">
+        <PreviewPane project={project} />
+      </motion.div>
       <div className="flex flex-wrap gap-2">
         {project.tags.map((tag) => (
           <span
@@ -504,12 +510,14 @@ function MobileCard({ project, onOpen }: { project: ProjectItem; onOpen: () => v
 
 function ProjectDetailsModal({
   project,
+  source,
   imageIndex,
   onClose,
   onNext,
   onPrev,
 }: {
   project: ProjectItem;
+  source: "d" | "m";
   imageIndex: number;
   onClose: () => void;
   onNext: () => void;
@@ -559,16 +567,32 @@ function ProjectDetailsModal({
           </a>
         ) : null}
 
-        <div className="relative mt-5 overflow-hidden rounded-2xl border border-white/10 bg-black/40">
+        {/* Shares a layoutId with the card's preview pane, so the pane morphs into this gallery. */}
+        <motion.div
+          layoutId={`${source}-preview-${project.title}`}
+          transition={{ type: "spring", stiffness: 210, damping: 26 }}
+          className="relative mt-5 overflow-hidden rounded-2xl border border-white/10 bg-black/40"
+        >
           <div className="relative h-56 w-full sm:h-72">
             {currentImage ? (
-              <Image
-                src={currentImage}
-                alt={`${project.title} preview ${imageIndex + 1}`}
-                fill
-                sizes="(max-width: 768px) 100vw, 70vw"
-                className="object-cover"
-              />
+              <AnimatePresence initial={false}>
+                <motion.div
+                  key={currentImage}
+                  className="absolute inset-0"
+                  initial={{ opacity: 0, scale: 1.08, filter: "blur(12px)" }}
+                  animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+                  exit={{ opacity: 0, scale: 0.96, filter: "blur(12px)" }}
+                  transition={{ duration: 0.45, ease: "easeOut" }}
+                >
+                  <Image
+                    src={currentImage}
+                    alt={`${project.title} preview ${imageIndex + 1}`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 70vw"
+                    className="object-cover"
+                  />
+                </motion.div>
+              </AnimatePresence>
             ) : (
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_15%,rgba(34,211,238,0.14),transparent_42%),radial-gradient(circle_at_80%_85%,rgba(244,114,182,0.16),transparent_45%),linear-gradient(145deg,#111,#0a0a0a)]" />
             )}
@@ -595,7 +619,7 @@ function ProjectDetailsModal({
               </button>
             </>
           ) : null}
-        </div>
+        </motion.div>
 
         {images.length > 1 ? (
           <div className="mt-3 flex items-center justify-center gap-1.5">
@@ -652,6 +676,7 @@ export function ProjectSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const [modalSource, setModalSource] = useState<"d" | "m">("d");
   const stableProjects = useMemo(() => PROJECTS, []);
 
   const activeImages = activeProject?.images ?? [];
@@ -685,7 +710,8 @@ export function ProjectSection() {
     };
   }, []);
 
-  const openDetails = (project: ProjectItem) => {
+  const openDetails = (project: ProjectItem, source: "d" | "m") => {
+    setModalSource(source);
     setActiveProject(project);
     setActiveImageIndex(0);
   };
@@ -710,7 +736,7 @@ export function ProjectSection() {
   };
 
   return (
-    <section id="projects" className="relative bg-black pb-20 pt-20">
+    <section id="projects" className="relative bg-black/55 pb-20 pt-20">
       <div className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(0deg,rgba(255,255,255,0.06)_0px,rgba(255,255,255,0.06)_1px,transparent_1px,transparent_28px),repeating-linear-gradient(90deg,rgba(255,255,255,0.05)_0px,rgba(255,255,255,0.05)_1px,transparent_1px,transparent_28px)] opacity-35" />
       <div className="noise-overlay pointer-events-none absolute inset-0 opacity-30" />
 
@@ -723,7 +749,7 @@ export function ProjectSection() {
                   key={project.title}
                   project={project}
                   active={activeIndex === index}
-                  onOpen={() => openDetails(project)}
+                  onOpen={() => openDetails(project, "d")}
                   cardRef={(node) => {
                     cardRefs.current[index] = node;
                   }}
@@ -736,21 +762,14 @@ export function ProjectSection() {
                 <MobileCard
                   key={`${project.title}-mobile`}
                   project={project}
-                  onOpen={() => openDetails(project)}
+                  onOpen={() => openDetails(project, "m")}
                 />
               ))}
             </div>
           </div>
 
           <div className="space-y-4 lg:sticky lg:top-28">
-            <motion.h2
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
-              className="text-[1.9rem] font-black tracking-tight text-zinc-100 sm:text-4xl md:text-[2.5rem]"
-            >
-              Projects
-            </motion.h2>
+            <RevealHeading text="Selected Projects" accent="Projects" />
             <motion.p
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -787,6 +806,7 @@ export function ProjectSection() {
         {activeProject ? (
           <ProjectDetailsModal
             project={activeProject}
+            source={modalSource}
             imageIndex={activeImageIndex}
             onClose={closeDetails}
             onNext={nextImage}
