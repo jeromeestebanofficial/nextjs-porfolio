@@ -98,7 +98,7 @@ function MorphGlyph({ steps, active }: { steps: Step[]; active: number }) {
   const Icon = step.Icon;
 
   return (
-    <div className="flex items-center gap-5 rounded-3xl border border-white/10 bg-white/5 p-4 backdrop-blur-xl">
+    <div className="flex items-center gap-5 rounded-3xl glass-2026 p-4">
       <div className="relative h-24 w-24 shrink-0">
         <svg viewBox="-50 -50 100 100" className="h-full w-full overflow-visible" aria-hidden>
           <defs>
@@ -229,7 +229,7 @@ function StepCard({
         className={`relative lg:col-span-1 ${side === "left" ? "lg:col-start-1" : "lg:col-start-3"}`}
       >
         <div className="pointer-events-none absolute -inset-8 opacity-0 blur-2xl transition-opacity duration-500 lg:opacity-100" />
-        <div className={`relative overflow-hidden rounded-xl border border-white/10 bg-white/5 p-4 backdrop-blur-xl sm:p-5 ${glowClass}`}>
+        <div className={`relative overflow-hidden rounded-xl glass-2026 p-4 sm:p-5 ${glowClass}`}>
           <div className="pointer-events-none absolute inset-[-40%] opacity-55 [background:radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.12),transparent_55%)]" />
 
           <div className="relative flex items-start gap-3">
@@ -352,24 +352,24 @@ export function ThinkingProcessLoop() {
           <MorphGlyph steps={steps} active={activeStep} />
 
           <div className="mt-4 grid gap-3 text-sm text-zinc-200">
-            <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 backdrop-blur-xl">
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">
+            <div className="rounded-2xl glass-2026 px-4 py-3 shimmer">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-cyan-300/80">
                 What this means
               </p>
               <p className="mt-1 text-sm text-zinc-200">
                 I don&apos;t just jump into code; I look at context, constraints, and the people using the product before choosing an approach.
               </p>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 backdrop-blur-xl">
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">
+            <div className="rounded-2xl glass-2026 px-4 py-3 shimmer">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-violet-300/80">
                 How it feels in projects
               </p>
               <p className="mt-1 text-sm text-zinc-200">
                 Each loop through this process makes the design cleaner, the UX clearer, and the implementation more predictable and maintainable.
               </p>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 backdrop-blur-xl">
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">
+            <div className="rounded-2xl glass-2026 px-4 py-3 shimmer">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-fuchsia-300/80">
                 Where it shows up
               </p>
               <p className="mt-1 text-sm text-zinc-200">

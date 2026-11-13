@@ -781,16 +781,16 @@ export function ProjectSection() {
             </motion.p>
 
             <div className="mt-4 grid gap-3">
-              <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 backdrop-blur-xl">
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">
+              <div className="rounded-2xl glass-2026 px-4 py-3 shimmer">
+                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-cyan-300/80">
                   What I aim for
                 </p>
                 <p className="mt-1 text-sm text-zinc-200">
                   Clean design, easy navigation, and features that just work, built to help users every step of the way.
                 </p>
               </div>
-              <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 backdrop-blur-xl">
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">
+              <div className="rounded-2xl glass-2026 px-4 py-3 shimmer">
+                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-violet-300/80">
                   How I improve
                 </p>
                 <p className="mt-1 text-sm text-zinc-200">

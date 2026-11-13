@@ -137,6 +137,22 @@ export function PortfolioHome() {
       <IntroCurtain />
       <ScrollProgress />
       <CursorFollower />
+      <motion.a
+        href="#hero"
+        onClick={(event) => {
+          event.preventDefault();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }}
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: false, amount: 0.1 }}
+        className="fixed bottom-6 right-6 z-[70] hidden h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/60 text-zinc-200 backdrop-blur-2xl transition-colors hover:border-cyan-300/50 hover:text-white md:inline-flex"
+        aria-label="Back to top"
+      >
+        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+          <path d="M12 19V5M5 12l7-7 7 7" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </motion.a>
       <div className="pointer-events-none fixed inset-0 z-0">
         <AuroraBackground />
       </div>
@@ -211,8 +227,8 @@ export function PortfolioHome() {
                 </div>
 
                 <div className="mt-5 grid gap-3">
-                  <SpotCard className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 backdrop-blur-xl">
-                    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">
+                  <SpotCard className="rounded-2xl glass-2026 px-4 py-3 shimmer">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-cyan-300/80">
                       Frontend & UX
                     </p>
                     <p className="mt-1 text-sm text-zinc-200">
@@ -222,8 +238,8 @@ export function PortfolioHome() {
                       and easy to navigate.
                     </p>
                   </SpotCard>
-                  <SpotCard className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 backdrop-blur-xl">
-                    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">
+                  <SpotCard className="rounded-2xl glass-2026 px-4 py-3 shimmer">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-violet-300/80">
                       Backend & DevOps
                     </p>
                     <p className="mt-1 text-sm text-zinc-200">
@@ -233,8 +249,8 @@ export function PortfolioHome() {
                       version control and collaboration.
                     </p>
                   </SpotCard>
-                  <SpotCard className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 backdrop-blur-xl">
-                    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">
+                  <SpotCard className="rounded-2xl glass-2026 px-4 py-3 shimmer">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-fuchsia-300/80">
                       Dev Tools I Rely On
                     </p>
                     <p className="mt-1 text-sm text-zinc-200">
@@ -259,42 +275,75 @@ export function PortfolioHome() {
 
         <ContactForm />
 
-        <footer className="relative border-t border-white/10 bg-black/65 py-10">
-          <div className="mx-auto w-full max-w-6xl px-6 md:px-10">
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+        <footer className="relative overflow-hidden border-t border-white/10 bg-black/70 py-14">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(139,92,246,0.18),transparent_60%)]" />
+          <div className="relative mx-auto w-full max-w-6xl px-6 md:px-10">
+            <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
               <div>
-                <h3 className="text-base font-semibold text-zinc-100">Jerome</h3>
-                <p className="mt-2 max-w-xs text-sm text-zinc-400">
+                <h3 className="display-font text-xl font-black tracking-tight text-white">
+                  Jerome<span className="accent-text">.</span>
+                </h3>
+                <p className="mt-3 max-w-xs text-sm leading-relaxed text-zinc-400">
                   Full-Stack Developer focused on scalable systems, clean product experience, and
                   modern web architecture.
                 </p>
-              </div>
-
-              <div>
-                <h4 className="text-sm font-semibold uppercase tracking-[0.12em] text-zinc-300">
-                  Quick Links
-                </h4>
-                <div className="mt-3 flex flex-col gap-2 text-sm text-zinc-400">
-                  <Link href="#hero" className="transition-colors hover:text-zinc-100">
-                    Home
-                  </Link>
-                  <Link href="#tools" className="transition-colors hover:text-zinc-100">
-                    Tech Tools
-                  </Link>
-                  <Link href="#projects" className="transition-colors hover:text-zinc-100">
-                    Projects
-                  </Link>
-                  <Link href="#contact" className="transition-colors hover:text-zinc-100">
-                    Contact
-                  </Link>
+                <div className="mt-5 flex items-center gap-2.5">
+                  <a
+                    href="https://github.com/jeromeestebanofficial"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group relative rounded-full border border-white/15 bg-white/5 p-2.5 text-zinc-300 backdrop-blur-xl transition-colors hover:border-cyan-300/50 hover:text-white"
+                    aria-label="GitHub"
+                  >
+                    <span className="absolute inset-0 rounded-full bg-gradient-to-br from-cyan-300/0 to-violet-400/0 transition-all duration-300 group-hover:from-cyan-300/20 group-hover:to-violet-400/20" />
+                    <svg viewBox="0 0 24 24" className="relative h-4 w-4" fill="currentColor" aria-hidden>
+                      <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.02c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+                    </svg>
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/in/jeromeestebanofficial/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group relative rounded-full border border-white/15 bg-white/5 p-2.5 text-zinc-300 backdrop-blur-xl transition-colors hover:border-violet-300/50 hover:text-white"
+                    aria-label="LinkedIn"
+                  >
+                    <span className="absolute inset-0 rounded-full bg-gradient-to-br from-violet-300/0 to-fuchsia-400/0 transition-all duration-300 group-hover:from-violet-300/20 group-hover:to-fuchsia-400/20" />
+                    <svg viewBox="0 0 24 24" className="relative h-4 w-4" fill="currentColor" aria-hidden>
+                      <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" />
+                    </svg>
+                  </a>
                 </div>
               </div>
 
               <div>
-                <h4 className="text-sm font-semibold uppercase tracking-[0.12em] text-zinc-300">
+                <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-300">
+                  Navigate
+                </h4>
+                <div className="mt-4 flex flex-col gap-2.5 text-sm text-zinc-400">
+                  {[
+                    { href: "#hero", label: "Home" },
+                    { href: "#tools", label: "Tech Stack" },
+                    { href: "#thinking", label: "Process" },
+                    { href: "#projects", label: "Projects" },
+                    { href: "#contact", label: "Contact" },
+                  ].map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="group inline-flex items-center gap-2 transition-colors hover:text-zinc-100"
+                    >
+                      <span className="h-px w-4 bg-white/20 transition-all duration-300 group-hover:w-6 group-hover:bg-cyan-300" />
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-300">
                   Contact
                 </h4>
-                <div className="mt-3 flex flex-col gap-2 text-sm text-zinc-400">
+                <div className="mt-4 flex flex-col gap-2.5 text-sm text-zinc-400">
                   <a
                     href="mailto:jeromesteban.dev@gmail.com"
                     className="break-all transition-colors hover:text-zinc-100"
@@ -305,43 +354,14 @@ export function PortfolioHome() {
                   <span>Timezone: GMT+8</span>
                 </div>
               </div>
-
-              <div>
-                <h4 className="text-sm font-semibold uppercase tracking-[0.12em] text-zinc-300">
-                  Social
-                </h4>
-                <div className="mt-3 flex flex-col gap-2 text-sm text-zinc-400">
-                  <a
-                    href="https://github.com/jeromeestebanofficial"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="transition-colors hover:text-zinc-100"
-                  >
-                    GitHub
-                  </a>
-                  <a
-                    href="https://www.linkedin.com/in/jeromeestebanofficial/"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="transition-colors hover:text-zinc-100"
-                  >
-                    LinkedIn
-                  </a>
-                  <a
-                    href="https://discord.com/"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="transition-colors hover:text-zinc-100"
-                  >
-                    Discord (jeromeesteban)
-                  </a>
-                </div>
-              </div>
             </div>
 
-            <div className="mt-8 border-t border-white/10 pt-5">
-              <p className="text-xs tracking-wide text-zinc-500 sm:text-sm">
-                © {new Date().getFullYear()} Jerome. All rights reserved.
+            <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center">
+              <p className="text-xs tracking-wide text-zinc-500">
+                © {new Date().getFullYear()} Jerome Esteban. All rights reserved.
+              </p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-zinc-600">
+                Built with Next.js · Tailwind · Framer Motion
               </p>
             </div>
           </div>
