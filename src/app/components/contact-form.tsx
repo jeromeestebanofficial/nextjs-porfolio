@@ -156,6 +156,7 @@ export function ContactForm() {
 
   return (
     <section id="contact" className="relative scroll-mt-24 bg-black py-16">
+      <div className="gradient-mesh pointer-events-none absolute inset-0" />
       <div className="noise-layer pointer-events-none absolute inset-0" />
 
       <div className="relative mx-auto w-full max-w-6xl px-4 sm:px-6 md:px-10">

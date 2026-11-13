@@ -177,13 +177,14 @@ export function HeroOverlay() {
           />
           <motion.div
             variants={itemVariants}
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[11px] text-zinc-200 backdrop-blur-xl sm:text-xs"
+            className="group relative inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-3 py-1.5 text-[11px] text-zinc-200 backdrop-blur-xl sm:text-xs"
           >
+            <span className="absolute inset-0 rounded-full bg-gradient-to-r from-cyan-300/0 via-violet-400/30 to-fuchsia-400/0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
             <span className="relative inline-flex h-2 w-2">
               <span className="absolute inset-0 rounded-full bg-emerald-400" />
               <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400/60" />
             </span>
-            Open to remote opportunities and collaboration
+            <span className="relative">Open to remote opportunities and collaboration</span>
           </motion.div>
 
           <h1 className="mt-5 text-[2.9rem] font-black leading-[0.98] tracking-tight text-white sm:text-7xl lg:text-[5.6rem]">
