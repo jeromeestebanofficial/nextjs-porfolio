@@ -6,6 +6,7 @@ import { ArrowDown, ArrowUpRight, Github, Linkedin, MessageCircle } from "lucide
 import { motion, useReducedMotion, useScroll, useTransform, type Variants } from "framer-motion";
 import { useRef, type ReactNode } from "react";
 import { MorphingText } from "./morphing-text";
+import { Magnetic } from "./motion-extras";
 import { INTRO_SECONDS } from "./morph-shapes";
 
 const MorphBlob = dynamic(() => import("./morph-blob"), { ssr: false });
@@ -213,14 +214,14 @@ export function HeroOverlay() {
             variants={itemVariants}
             className="mt-5 max-w-xl text-sm leading-relaxed text-zinc-300 sm:text-base md:text-lg"
           >
-            Full-Stack Developer with a passion for building clean, functional web applications
-            and a never-ending curiosity for how things work under the hood.
+            I build clean, fast web apps, end to end.
           </motion.p>
 
           <motion.div
             variants={itemVariants}
             className="mt-8 flex w-full flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center"
           >
+            <Magnetic strength={0.25} className="max-sm:block">
             <motion.a
               href="#contact"
               whileHover={{ scale: 1.04 }}
@@ -232,6 +233,7 @@ export function HeroOverlay() {
               <span className="relative">Contact Me</span>
               <ArrowUpRight className="relative h-4 w-4 transition-transform duration-300 group-hover:rotate-45" />
             </motion.a>
+            </Magnetic>
 
             <Link
               href="#projects"

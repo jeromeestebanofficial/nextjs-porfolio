@@ -8,7 +8,7 @@ import {
   useTransform,
   useVelocity,
 } from "framer-motion";
-import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 
 /** Thin gradient bar pinned to the top that fills as the page scrolls. */
 export function ScrollProgress() {
@@ -200,5 +200,94 @@ export function RevealHeading({ text, accent }: { text: string; accent?: string 
         </span>
       ))}
     </motion.h2>
+  );
+}
+
+/**
+ * Wraps a child so it is gently pulled toward the pointer while hovered.
+ * Skipped for touch and reduced-motion users.
+ */
+export function Magnetic({ children, strength = 0.35, className }: { children: ReactNode; strength?: number; className?: string }) {
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const sx = useSpring(x, { stiffness: 220, damping: 16, mass: 0.4 });
+  const sy = useSpring(y, { stiffness: 220, damping: 16, mass: 0.4 });
+
+  const onMove = (event: MouseEvent<HTMLDivElement>) => {
+    if (window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+    const rect = event.currentTarget.getBoundingClientRect();
+    x.set((event.clientX - (rect.left + rect.width / 2)) * strength);
+    y.set((event.clientY - (rect.top + rect.height / 2)) * strength);
+  };
+  const onLeave = () => {
+    x.set(0);
+    y.set(0);
+  };
+
+  return (
+    <motion.div onMouseMove={onMove} onMouseLeave={onLeave} style={{ x: sx, y: sy }} className={`inline-block ${className ?? ""}`}>
+      {children}
+    </motion.div>
+  );
+}
+
+// Both paths share one command structure, so the browser can interpolate between them.
+const WAVE_A = "M0 60 C180 10 360 110 540 60 C720 10 900 110 1080 60 C1260 10 1380 90 1440 60 L1440 120 L0 120 Z";
+const WAVE_B = "M0 60 C180 110 360 10 540 60 C720 110 900 10 1080 60 C1260 110 1380 30 1440 60 L1440 120 L0 120 Z";
+
+/** A liquid band whose edge morphs between two wave shapes as it scrolls through the viewport. */
+export function MorphDivider({ flip }: { flip?: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const smooth = useSpring(scrollYProgress, { stiffness: 90, damping: 24 });
+  const d = useTransform(smooth, [0, 0.5, 1], [WAVE_A, WAVE_B, WAVE_A]);
+  const shift = useTransform(smooth, [0, 1], ["-6%", "6%"]);
+
+  return (
+    <div ref={ref} aria-hidden className={`pointer-events-none relative h-20 w-full overflow-hidden sm:h-28 ${flip ? "rotate-180" : ""}`}>
+      <motion.svg
+        viewBox="0 0 1440 120"
+        preserveAspectRatio="none"
+        style={{ x: shift }}
+        className="absolute -inset-x-[8%] inset-y-0 h-full w-[116%]"
+      >
+        <defs>
+          <linearGradient id={`wave-fill-${flip ? "b" : "a"}`} x1="0" x2="1">
+            <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.16" />
+            <stop offset="50%" stopColor="#8b5cf6" stopOpacity="0.2" />
+            <stop offset="100%" stopColor="#e879f9" stopOpacity="0.16" />
+          </linearGradient>
+        </defs>
+        <motion.path d={d} fill={`url(#wave-fill-${flip ? "b" : "a"})`} />
+        <motion.path d={d} fill="none" stroke="rgba(255,255,255,0.22)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+      </motion.svg>
+    </div>
+  );
+}
+
+/** "01 — Stack" style eyebrow: the number counts in and a line draws out beside it. */
+export function SectionLabel({ index, label }: { index: string; label: string }) {
+  return (
+    <motion.div
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.8 }}
+      transition={{ staggerChildren: 0.12 }}
+      className="mb-4 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.28em] text-zinc-400"
+    >
+      <motion.span
+        variants={{ hidden: { opacity: 0, x: -12 }, visible: { opacity: 1, x: 0 } }}
+        className="accent-text font-bold"
+      >
+        {index}
+      </motion.span>
+      <motion.span
+        variants={{ hidden: { scaleX: 0 }, visible: { scaleX: 1, transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] } } }}
+        className="h-px w-12 origin-left bg-gradient-to-r from-cyan-300 to-violet-400"
+      />
+      <motion.span variants={{ hidden: { opacity: 0, y: 8 }, visible: { opacity: 1, y: 0 } }}>{label}</motion.span>
+    </motion.div>
   );
 }

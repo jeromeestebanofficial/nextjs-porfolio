@@ -173,7 +173,7 @@ export function ContactForm() {
               Contact Me
             </h2>
             <p className="mt-2 text-sm text-zinc-400 sm:text-base">
-              A quick service request flow where you choose a category, pick a date, then share your details.
+              Pick a service, pick a date, say hi.
             </p>
 
             <div className="mt-7">

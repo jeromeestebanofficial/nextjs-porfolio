@@ -10,7 +10,8 @@ import { ProjectSection } from "./project-section";
 import { ContactForm } from "./contact-form";
 import { AuroraBackground } from "./aurora-background";
 import { IntroCurtain } from "./intro-curtain";
-import { CursorFollower, RevealHeading, ScrollProgress, SectionDivider, SpotCard, TechMarquee } from "./motion-extras";
+import { CursorFollower, MorphDivider, RevealHeading, ScrollProgress, SectionLabel, TechMarquee } from "./motion-extras";
+import { StackGrid } from "./stack-grid";
 import { TechHub3D } from "./tech-hub-3d";
 import { ThinkingProcessLoop } from "./thinking-process-loop";
 
@@ -201,7 +202,7 @@ export function PortfolioHome() {
 
         <TechMarquee />
 
-        <SectionDivider />
+        <MorphDivider />
 
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-20 px-4 pb-16 pt-20 sm:px-6 md:gap-28 md:px-10 md:pt-28">
           <motion.section
@@ -219,47 +220,11 @@ export function PortfolioHome() {
 
               <motion.div variants={itemVariant} className="order-1 lg:order-2">
                 <div className="mt-4">
+                  <SectionLabel index="01" label="Stack" />
                   <RevealHeading text="Tech Stack & Tools" accent="Stack" />
-                  <p className="mt-3 w-full text-sm text-zinc-400 sm:text-base md:max-w-none">
-                    The technologies I work with to turn ideas into working web applications, always learning
-                    and steadily improving.
-                  </p>
                 </div>
 
-                <div className="mt-5 grid gap-3">
-                  <SpotCard className="rounded-2xl glass-2026 px-4 py-3 shimmer">
-                    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-cyan-300/80">
-                      Frontend & UX
-                    </p>
-                    <p className="mt-1 text-sm text-zinc-200">
-                      I build interfaces using HTML, CSS, and JavaScript as my core foundation,
-                      with Bootstrap and Bulma for responsive layouts. I use Next.js to create
-                      fast, structured web experiences, and try to keep designs clean, accessible,
-                      and easy to navigate.
-                    </p>
-                  </SpotCard>
-                  <SpotCard className="rounded-2xl glass-2026 px-4 py-3 shimmer">
-                    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-violet-300/80">
-                      Backend & DevOps
-                    </p>
-                    <p className="mt-1 text-sm text-zinc-200">
-                      For server-side work, I use Node.js, Express, PHP, and Laravel to build and
-                      manage APIs. MySQL handles my data, and Python comes in handy for scripting
-                      and utilities. I use Docker to keep environments consistent and GitHub for
-                      version control and collaboration.
-                    </p>
-                  </SpotCard>
-                  <SpotCard className="rounded-2xl glass-2026 px-4 py-3 shimmer">
-                    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-fuchsia-300/80">
-                      Dev Tools I Rely On
-                    </p>
-                    <p className="mt-1 text-sm text-zinc-200">
-                      Day-to-day, I work with Postman for testing APIs, FileZilla for file
-                      transfers, and PuTTY for remote server access: small tools that quietly keep
-                      development moving.
-                    </p>
-                  </SpotCard>
-                </div>
+                <StackGrid />
               </motion.div>
             </div>
           </motion.section>
@@ -267,11 +232,11 @@ export function PortfolioHome() {
           <ThinkingProcessLoop />
         </div>
 
-        <SectionDivider />
+        <MorphDivider flip />
 
         <ProjectSection />
 
-        <SectionDivider />
+        <MorphDivider />
 
         <ContactForm />
 
@@ -284,8 +249,7 @@ export function PortfolioHome() {
                   Jerome<span className="accent-text">.</span>
                 </h3>
                 <p className="mt-3 max-w-xs text-sm leading-relaxed text-zinc-400">
-                  Full-Stack Developer focused on scalable systems, clean product experience, and
-                  modern web architecture.
+                  Full-Stack Developer. Laravel, Next.js, Node.
                 </p>
                 <div className="mt-5 flex items-center gap-2.5">
                   <a

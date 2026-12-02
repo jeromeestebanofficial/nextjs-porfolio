@@ -11,7 +11,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { Cpu, DatabaseZap, Eye, Layers3, CornerLeftUp } from "lucide-react";
-import { RevealHeading } from "./motion-extras";
+import { RevealHeading, SectionLabel } from "./motion-extras";
 import { MORPH_SEQUENCE } from "./morph-shapes";
 
 type Step = {
@@ -305,28 +305,28 @@ export function ThinkingProcessLoop() {
         title: "Observe",
         Icon: Eye,
         accent: "cyan",
-        description: "Observe – I notice the problem and curiosity kicks in.",
+        description: "Notice the problem. Get curious.",
       },
       {
         id: "visualize",
         title: "Visualize",
         Icon: Layers3,
         accent: "violet",
-        description: "Visualize – I imagine possible solutions.",
+        description: "Picture the possible solutions.",
       },
       {
         id: "gather",
         title: "Gather Data",
         Icon: DatabaseZap,
         accent: "cyan",
-        description: "Gather Data – I research, plan, and let creativity guide the process.",
+        description: "Research, plan, sketch.",
       },
       {
         id: "action",
         title: "Take Action",
         Icon: Cpu,
         accent: "violet",
-        description: "Take Action – I build and test solutions.",
+        description: "Build it. Test it. Ship it.",
       },
     ],
     [],
@@ -339,44 +339,11 @@ export function ThinkingProcessLoop() {
       className="relative scroll-mt-24 py-10 sm:py-14"
     >
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:items-start">
-        <div className="space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-zinc-200 backdrop-blur-xl">
-            <span className="h-1.5 w-1.5 rounded-full bg-violet-300/90" />
-            How I Think
-          </div>
+        <div className="space-y-4 lg:sticky lg:top-28">
+          <SectionLabel index="02" label="Process" />
           <RevealHeading text="How I Think" accent="Think" />
-          <p className="max-w-xl text-sm text-zinc-400 sm:text-base">
-            I like to slow down just enough to understand the real problem, then move quickly and iteratively toward something that works and feels right.
-          </p>
 
           <MorphGlyph steps={steps} active={activeStep} />
-
-          <div className="mt-4 grid gap-3 text-sm text-zinc-200">
-            <div className="rounded-2xl glass-2026 px-4 py-3 shimmer">
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-cyan-300/80">
-                What this means
-              </p>
-              <p className="mt-1 text-sm text-zinc-200">
-                I don&apos;t just jump into code; I look at context, constraints, and the people using the product before choosing an approach.
-              </p>
-            </div>
-            <div className="rounded-2xl glass-2026 px-4 py-3 shimmer">
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-violet-300/80">
-                How it feels in projects
-              </p>
-              <p className="mt-1 text-sm text-zinc-200">
-                Each loop through this process makes the design cleaner, the UX clearer, and the implementation more predictable and maintainable.
-              </p>
-            </div>
-            <div className="rounded-2xl glass-2026 px-4 py-3 shimmer">
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-fuchsia-300/80">
-                Where it shows up
-              </p>
-              <p className="mt-1 text-sm text-zinc-200">
-                From debugging tricky edge cases to designing new features, I reuse this loop to stay focused, calm, and intentional.
-              </p>
-            </div>
-          </div>
         </div>
 
         <div className="relative">
