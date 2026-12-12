@@ -17,7 +17,7 @@ type Project = {
   tags?: string[];
   repoUrl?: string;
   websiteUrl?: string;
-  creditUrl?: string;
+  creditUrl?: string;  facebookUrl?: string;  testingUrl?: string;
   screenshots?: ScreenshotList;
 };
 
@@ -94,8 +94,8 @@ const PROJECTS: Project[] = [
   },
   {
     name: "Dayboard",
-    subtitle: "Day planner",
-    description: "A mobile app for planning the day.",
+    subtitle: "Flutter day planner · Closed testing",
+    description: "Dayboard: A Calm Day Planner is a personal Flutter app for planning the day, with Clara, a local AI assistant that runs on the phone. It is currently in closed testing on Google Play.", tags: ["Flutter"], facebookUrl: "https://www.facebook.com/profile.php?id=61597643122091", testingUrl: "https://play.google.com/apps/testing/com.jerome.dayboard",
   },
   {
     name: "SNHS",
@@ -139,7 +139,7 @@ const linkStyle = "inline-flex min-h-11 items-center gap-2 rounded-full border b
 const controlStyle = "inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-white/25 bg-[#171720] text-zinc-100 transition-colors hover:bg-white hover:text-black";
 
 function ProjectLinks({ project }: { project: Project }) {
-  if (!project.websiteUrl && !project.repoUrl) return null;
+  if (!project.websiteUrl && !project.repoUrl && !project.facebookUrl && !project.testingUrl) return null;
 
   return (
     <div className="flex flex-wrap gap-2">
@@ -149,7 +149,7 @@ function ProjectLinks({ project }: { project: Project }) {
           Live site
         </a>
       )}
-      {project.repoUrl && (
+      {project.facebookUrl && (<a href={project.facebookUrl} aria-label={`Facebook page for ${project.name}`} className={linkStyle}><Globe className="size-4" aria-hidden="true" />Facebook</a>)} {project.testingUrl && (<a href={project.testingUrl} aria-label={`Google Play closed testing for ${project.name}`} className={linkStyle}><Globe className="size-4" aria-hidden="true" />Google Play closed testing</a>)} {project.repoUrl && (
         <a href={project.repoUrl} aria-label={`Source code for ${project.name}`} className={linkStyle}>
           <Github className="size-4" aria-hidden="true" />
           Source
@@ -236,7 +236,7 @@ function PosterCard({ project, index }: { project: Project; index: number }) {
       <div className="relative">
         <ProjectSummary project={project} />
       </div>
-      {(project.websiteUrl || project.repoUrl) && (
+      {(project.websiteUrl || project.repoUrl || project.facebookUrl || project.testingUrl) && (
         <div className="relative">
           <ProjectLinks project={project} />
         </div>
