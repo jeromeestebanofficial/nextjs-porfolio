@@ -4,9 +4,9 @@ export type SkillGroupId = "interface" | "server" | "data" | "delivery";
 
 export type Skill = {
   name: string;
-  /** Project tag to count usage against, when it differs from the name. */
-  tag?: string;
-  /** devicon path, e.g. "react/react-original". No icon: listed but not drawn in 3D. */
+  /** Equivalent project tags, when they differ from the display name. */
+  tags?: string[];
+  /** Existing Devicon path. Skills without an icon use a text label on the map. */
   icon?: string;
 };
 
@@ -21,9 +21,9 @@ export const SKILL_GROUPS: SkillGroup[] = [
       { name: "Next.js", icon: "nextjs/nextjs-original" },
       { name: "React", icon: "react/react-original" },
       { name: "SvelteKit", icon: "svelte/svelte-original" },
-      { name: "Tailwind CSS", tag: "Tailwind", icon: "tailwindcss/tailwindcss-original" },
-      { name: "JavaScript", icon: "javascript/javascript-original" },
-      { name: "Flutter", icon: "flutter/flutter-original" },
+      { name: "Tailwind CSS", tags: ["Tailwind"], icon: "tailwindcss/tailwindcss-original" },
+      { name: "TypeScript" },
+      { name: "Flutter/Dart", tags: ["Flutter", "Dart"], icon: "flutter/flutter-original" },
     ],
   },
   {
@@ -31,12 +31,8 @@ export const SKILL_GROUPS: SkillGroup[] = [
     title: "Server",
     note: "Where the rules live",
     skills: [
-      { name: "Laravel", icon: "laravel/laravel-original" },
-      { name: "PHP", icon: "php/php-original" },
+      { name: "Laravel/PHP", tags: ["Laravel", "PHP"], icon: "laravel/laravel-original" },
       { name: "Node.js", icon: "nodejs/nodejs-original" },
-      { name: "Express", icon: "express/express-original" },
-      { name: "Python", icon: "python/python-original" },
-      { name: "WebSockets" },
     ],
   },
   {
@@ -44,31 +40,33 @@ export const SKILL_GROUPS: SkillGroup[] = [
     title: "Data",
     note: "What has to be right",
     skills: [
-      { name: "MySQL", icon: "mysql/mysql-original" },
-      { name: "Redis", icon: "redis/redis-original" },
-      { name: "SQLite", icon: "sqlite/sqlite-original" },
+      { name: "Supabase" },
       { name: "Firebase", icon: "firebase/firebase-original" },
-      { name: "OpenAI API" },
+      { name: "PostgreSQL/MySQL", tags: ["PostgreSQL", "MySQL"], icon: "mysql/mysql-original" },
     ],
   },
   {
     id: "delivery",
     title: "Delivery",
     note: "Getting it to users",
-    skills: [
-      { name: "Docker", icon: "docker/docker-original" },
-      { name: "GitHub", icon: "github/github-original" },
-      { name: "Postman", icon: "postman/postman-original" },
-      { name: "WordPress", icon: "wordpress/wordpress-plain" },
-      { name: "FileZilla", icon: "filezilla/filezilla-plain" },
-      { name: "PuTTY", icon: "putty/putty-original" },
-    ],
+    skills: [{ name: "Vercel" }],
   },
 ];
 
 export const ICON_BASE = "https://cdn.jsdelivr.net/gh/devicons/devicon/icons";
 
+// Verified stack details omitted from the work cards' short tag lists.
+const EXTRA_PROJECT_TAGS: Record<string, string[]> = {
+  tuluyan: ["PostgreSQL", "Vercel"],
+  digidining: ["TypeScript", "Node.js"],
+  portfolio: ["React", "TypeScript", "Vercel"],
+};
+
 export function skillUsage(skill: Skill) {
-  const tag = skill.tag ?? skill.name;
-  return PROJECTS.filter((project) => project.tags.includes(tag)).length;
+  const tags = skill.tags ?? [skill.name];
+  const projectStacks = [
+    ...PROJECTS.map((project) => [...project.tags, ...(EXTRA_PROJECT_TAGS[project.slug] ?? [])]),
+    ["Node.js", "Flutter"], // AI Reel Studio
+  ];
+  return projectStacks.filter((stack) => tags.some((tag) => stack.includes(tag))).length;
 }
