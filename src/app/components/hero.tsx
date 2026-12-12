@@ -2,7 +2,6 @@ import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { CONTACT, FEATURED, PROJECTS } from "../content/projects";
 import { RESUME_URL } from "../site";
-import { HeroOrbit } from "./hero-orbit";
 
 /** Index of selected work: the first thing a visitor can act on. */
 function WorkIndex() {
@@ -65,8 +64,12 @@ export function Hero() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_100%_0%,rgba(255,206,160,0.38),transparent_70%)]"
       />
 
-      <div className="relative grid gap-10 lg:grid-cols-12">
-        <div className="relative z-10 min-w-0 lg:col-span-7">
+      <div className="relative grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div className="min-w-0 lg:col-span-7">
+          <p className="mb-5 inline-flex items-center gap-2 rounded-full bg-success-tint px-3 py-1 text-sm font-medium text-ink">
+            <span aria-hidden className="size-2 shrink-0 rounded-full bg-success" />
+            Available for work
+          </p>
           <h1
             id="hero-title"
             className="text-[clamp(3.25rem,1.4rem+8vw,8.5rem)] font-semibold leading-[0.88] tracking-[-0.06em]"
@@ -106,8 +109,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="min-w-0 space-y-7 lg:col-span-5">
-          <HeroOrbit />
+        <div className="min-w-0 lg:col-span-5">
           <WorkIndex />
         </div>
       </div>

@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 
-const query = "(min-width: 1024px) and (prefers-reduced-motion: no-preference) and (pointer: fine)";
+const query = "(min-width: 1024px) and (pointer: fine)";
 
 function subscribe(onChange: () => void) {
   const media = window.matchMedia(query);
@@ -10,6 +10,6 @@ function subscribe(onChange: () => void) {
   return () => media.removeEventListener("change", onChange);
 }
 
-export function useDesktopMotion() {
+export function useDesktopPointer() {
   return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => false);
 }

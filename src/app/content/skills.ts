@@ -1,72 +1,61 @@
-import { PROJECTS } from "./projects";
+import { Network, type LucideIcon } from "lucide-react";
 
-export type SkillGroupId = "interface" | "server" | "data" | "delivery";
+export type Skill = { name: string; icon: string | LucideIcon };
+type SkillGroup = { title: string; skills: Skill[] };
 
-export type Skill = {
-  name: string;
-  /** Equivalent project tags, when they differ from the display name. */
-  tags?: string[];
-  /** Existing Devicon path. Skills without an icon use a text label on the map. */
-  icon?: string;
-};
-
-export type SkillGroup = { id: SkillGroupId; title: string; note: string; skills: Skill[] };
+const ICON_BASE = "https://cdn.jsdelivr.net/gh/devicons/devicon/icons";
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
-    id: "interface",
     title: "Interface",
-    note: "What people touch",
     skills: [
-      { name: "Next.js", icon: "nextjs/nextjs-original" },
-      { name: "React", icon: "react/react-original" },
-      { name: "SvelteKit", icon: "svelte/svelte-original" },
-      { name: "Tailwind CSS", tags: ["Tailwind"], icon: "tailwindcss/tailwindcss-original" },
-      { name: "TypeScript" },
-      { name: "Flutter/Dart", tags: ["Flutter", "Dart"], icon: "flutter/flutter-original" },
+      { name: "Next.js", icon: "/tool-icons/nextjs-original.svg" },
+      { name: "React", icon: `${ICON_BASE}/react/react-original.svg` },
+      { name: "SvelteKit", icon: `${ICON_BASE}/svelte/svelte-original.svg` },
+      { name: "Tailwind CSS", icon: `${ICON_BASE}/tailwindcss/tailwindcss-original.svg` },
+      { name: "TypeScript", icon: `${ICON_BASE}/typescript/typescript-original.svg` },
+      { name: "JavaScript", icon: "/tool-icons/javascript-original.svg" },
+      { name: "Flutter", icon: `${ICON_BASE}/flutter/flutter-original.svg` },
+      { name: "Dart", icon: `${ICON_BASE}/dart/dart-original.svg` },
+      { name: "HTML5", icon: "/tool-icons/html5-original.svg" },
+      { name: "CSS3", icon: "/tool-icons/css3-original.svg" },
+      { name: "Bootstrap", icon: "/tool-icons/bootstrap-original.svg" },
+      { name: "Bulma", icon: "/tool-icons/bulma-plain.svg" },
     ],
   },
   {
-    id: "server",
     title: "Server",
-    note: "Where the rules live",
     skills: [
-      { name: "Laravel/PHP", tags: ["Laravel", "PHP"], icon: "laravel/laravel-original" },
-      { name: "Node.js", icon: "nodejs/nodejs-original" },
+      { name: "Laravel", icon: "/tool-icons/laravel-original.svg" },
+      { name: "PHP", icon: "/tool-icons/php-original.svg" },
+      { name: "Node.js", icon: "/tool-icons/nodejs-original.svg" },
+      { name: "Express", icon: "/tool-icons/express-original.svg" },
+      { name: "Python", icon: "/tool-icons/python-original.svg" },
+      { name: "WebSockets", icon: Network },
+      { name: "OpenAI API", icon: "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/openai.svg" },
+      { name: "WordPress", icon: `${ICON_BASE}/wordpress/wordpress-plain.svg` },
     ],
   },
   {
-    id: "data",
     title: "Data",
-    note: "What has to be right",
     skills: [
-      { name: "Supabase" },
-      { name: "Firebase", icon: "firebase/firebase-original" },
-      { name: "PostgreSQL/MySQL", tags: ["PostgreSQL", "MySQL"], icon: "mysql/mysql-original" },
+      { name: "Supabase", icon: `${ICON_BASE}/supabase/supabase-original.svg` },
+      { name: "Firebase", icon: `${ICON_BASE}/firebase/firebase-original.svg` },
+      { name: "PostgreSQL", icon: `${ICON_BASE}/postgresql/postgresql-original.svg` },
+      { name: "MySQL", icon: "/tool-icons/mysql-original.svg" },
+      { name: "Redis", icon: `${ICON_BASE}/redis/redis-original.svg` },
+      { name: "SQLite", icon: `${ICON_BASE}/sqlite/sqlite-original.svg` },
     ],
   },
   {
-    id: "delivery",
     title: "Delivery",
-    note: "Getting it to users",
-    skills: [{ name: "Vercel" }],
+    skills: [
+      { name: "Vercel", icon: `${ICON_BASE}/vercel/vercel-original.svg` },
+      { name: "Docker", icon: "/tool-icons/docker-original.svg" },
+      { name: "GitHub", icon: "/tool-icons/github-original.svg" },
+      { name: "Postman", icon: "/tool-icons/postman-original.svg" },
+      { name: "FileZilla", icon: "/tool-icons/filezilla-original.svg" },
+      { name: "PuTTY", icon: "/tool-icons/putty-original.svg" },
+    ],
   },
 ];
-
-export const ICON_BASE = "https://cdn.jsdelivr.net/gh/devicons/devicon/icons";
-
-// Verified stack details omitted from the work cards' short tag lists.
-const EXTRA_PROJECT_TAGS: Record<string, string[]> = {
-  tuluyan: ["PostgreSQL", "Vercel"],
-  digidining: ["TypeScript", "Node.js"],
-  portfolio: ["React", "TypeScript", "Vercel"],
-};
-
-export function skillUsage(skill: Skill) {
-  const tags = skill.tags ?? [skill.name];
-  const projectStacks = [
-    ...PROJECTS.map((project) => [...project.tags, ...(EXTRA_PROJECT_TAGS[project.slug] ?? [])]),
-    ["Node.js", "Flutter"], // AI Reel Studio
-  ];
-  return projectStacks.filter((stack) => tags.some((tag) => stack.includes(tag))).length;
-}
