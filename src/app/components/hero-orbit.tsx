@@ -7,9 +7,9 @@ const PROJECTS = [
   { name: "Dayboard", stack: "Flutter/Dart, Firebase", href: "#work" },
   { name: "DigiDining", stack: "SvelteKit, Laravel/PHP, MySQL", href: "#work" },
   {
-    name: "AI Reel Studio",
+    name: "AI Short-Form Video Studio",
     stack: "Node.js, Flutter",
-    href: "https://github.com/jeromeestebanofficial/ai-reel-studio",
+    href: "https://github.com/jeromeestebanofficial/ai-short-form-video-studio",
   },
 ];
 
