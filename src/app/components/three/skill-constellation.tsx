@@ -1,7 +1,7 @@
 "use client";
 
-import { Html, Line, OrbitControls } from "@react-three/drei";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Html, Line, OrbitControls, OrthographicCamera } from "@react-three/drei";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useMemo, useRef, useState } from "react";
 import type * as THREE from "three";
 import { ICON_BASE, SKILL_GROUPS, type SkillGroupId } from "../../content/skills";
@@ -10,8 +10,8 @@ import { useRenderLoop } from "./use-render-loop";
 /*
   The previous design's TechHub3D, rebuilt for the light theme. Nodes sit on
   a Fibonacci sphere in group order, so each group forms its own band. The
-  skill columns beside it drive `active`: that group's tiles stay sharp and
-  labelled, its links turn cobalt, and the rest recede.
+  skill columns beside it drive `active`: that group's tiles stay sharp, its
+  links turn cobalt, and the rest recede.
 */
 
 type Node = {
@@ -59,13 +59,13 @@ function buildLinks(nodes: Node[]) {
   return links;
 }
 
-function Constellation({ active, reduced }: { active: SkillGroupId | null; reduced: boolean }) {
+function Constellation({ active, still }: { active: SkillGroupId | null; still: boolean }) {
   const group = useRef<THREE.Group>(null);
   const nodes = useMemo(() => buildNodes(), []);
   const links = useMemo(() => buildLinks(nodes), [nodes]);
 
   useFrame((_, delta) => {
-    if (!group.current || reduced) return;
+    if (!group.current || still) return;
     group.current.rotation.y += Math.min(delta, 0.05) * 0.07;
   });
 
@@ -87,31 +87,21 @@ function Constellation({ active, reduced }: { active: SkillGroupId | null; reduc
 
       {nodes.map((node) => {
         const dim = active !== null && node.group !== active;
-        const showLabel = active !== null && node.group === active;
         return (
-          <Html key={node.name} position={node.position} center zIndexRange={[20, 0]}>
+          <Html key={node.name} position={node.position} center zIndexRange={dim ? [20, 0] : [40, 21]} style={{ pointerEvents: "none" }}>
             <div
-              className="pointer-events-none flex flex-col items-center gap-1.5 transition-[opacity,filter] duration-300"
+              className="grid size-8 place-items-center rounded-[10px] bg-white shadow-[0_1px_2px_rgba(10,10,10,0.08),0_6px_16px_-6px_rgba(10,10,10,0.25)] ring-1 ring-black/[0.06] transition-[opacity,filter] duration-300 motion-reduce:transition-none sm:size-10"
               style={{ opacity: dim ? 0.22 : 1, filter: dim ? "grayscale(1)" : "none" }}
             >
-              <div className="grid h-10 w-10 place-items-center rounded-[10px] bg-white shadow-[0_1px_2px_rgba(10,10,10,0.08),0_6px_16px_-6px_rgba(10,10,10,0.25)] ring-1 ring-black/[0.06]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={`${ICON_BASE}/${node.icon}.svg`}
-                  alt=""
-                  className="h-[22px] w-[22px] object-contain"
-                  draggable={false}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <span
-                className={`whitespace-nowrap rounded-[6px] bg-ink px-1.5 py-0.5 font-mono text-[10.5px] leading-none text-white transition-opacity duration-200 ${
-                  showLabel ? "opacity-100" : "opacity-0"
-                }`}
-              >
-                {node.name}
-              </span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={`${ICON_BASE}/${node.icon}.svg`}
+                alt=""
+                className="size-[22px] object-contain"
+                draggable={false}
+                loading="lazy"
+                decoding="async"
+              />
             </div>
           </Html>
         );
@@ -120,9 +110,16 @@ function Constellation({ active, reduced }: { active: SkillGroupId | null; reduc
   );
 }
 
-export default function SkillConstellation({ active }: { active: SkillGroupId | null }) {
+function MapCamera() {
+  const { width, height } = useThree((state) => state.size);
+  // Leave padding around the tiles at the outermost point of the orbit.
+  const diameter = Math.max(1, Math.min(width, height) - 64);
+  return <OrthographicCamera makeDefault position={[0, 0, 8]} zoom={diameter / (2 * RADIUS)} />;
+}
+
+export default function SkillConstellation({ active, paused }: { active: SkillGroupId | null; paused: boolean }) {
   const wrap = useRef<HTMLDivElement>(null);
-  const { frameloop, reduced } = useRenderLoop(wrap);
+  const { frameloop, reduced } = useRenderLoop(wrap, paused);
   // Client-only component (loaded with ssr: false), so window is available here.
   const [finePointer] = useState(() => window.matchMedia("(pointer: fine)").matches);
 
@@ -130,18 +127,18 @@ export default function SkillConstellation({ active }: { active: SkillGroupId | 
     <div ref={wrap} aria-hidden className="h-full w-full" style={{ touchAction: "pan-y" }}>
       <Canvas
         frameloop={frameloop}
-        camera={{ position: [0, 0, 6.4], fov: 46 }}
         dpr={[1, 1.75]}
         gl={{ antialias: true, alpha: true }}
         resize={{ offsetSize: true }}
       >
-        <Constellation active={active} reduced={reduced} />
+        <MapCamera />
+        <Constellation active={active} still={reduced || paused} />
         {/* Drag to turn it on desktop; on touch screens the page keeps scrolling. */}
         {finePointer ? (
           <OrbitControls
             enableZoom={false}
             enablePan={false}
-            enableDamping
+            enableDamping={!reduced && !paused}
             dampingFactor={0.12}
             rotateSpeed={0.6}
             minPolarAngle={Math.PI / 3}

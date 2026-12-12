@@ -64,7 +64,7 @@ export function About() {
         <ul className="mt-5 grid gap-x-8 gap-y-8 md:grid-cols-3">
           {SERVICES.map((service, i) => (
             <li key={service.title} className="border-t border-ink pt-5">
-              <p className="font-mono text-[12px] tabular-nums text-muted">{String(i + 1).padStart(2, "0")}</p>
+              <p className="font-mono text-[13px] tabular-nums text-muted">{String(i + 1).padStart(2, "0")}</p>
               <p className="mt-3 text-[19px] font-semibold tracking-[-0.025em]">{service.title}</p>
               <p className="mt-2 max-w-[38ch] text-[15px] leading-relaxed text-ink-2">{service.body}</p>
             </li>

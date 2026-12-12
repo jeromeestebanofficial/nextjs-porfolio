@@ -174,7 +174,7 @@ export default function InkSculpture() {
     <div
       ref={wrap}
       aria-hidden
-      className={`h-full w-full transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}
+      className={`h-full w-full transition-opacity duration-700 motion-reduce:transition-none ${ready ? "opacity-100" : "opacity-0"}`}
     >
       <Canvas
         frameloop={frameloop}

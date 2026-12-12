@@ -12,13 +12,13 @@ export function PortfolioHome() {
   return (
     <MotionProvider>
       <a
-        href="#work"
+        href="#main-content"
         className="sr-only z-[60] rounded-[10px] bg-ink px-4 py-3 text-white focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
       >
         Skip to content
       </a>
       <SiteNav />
-      <main className="mx-auto flex max-w-[1400px] flex-col gap-3 p-3 md:gap-4 md:p-4">
+      <main id="main-content" tabIndex={-1} className="mx-auto flex max-w-[1400px] flex-col gap-3 p-3 md:gap-4 md:p-4">
         <Hero />
         <Work />
         <About />
