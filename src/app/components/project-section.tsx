@@ -17,7 +17,9 @@ type Project = {
   tags?: string[];
   repoUrl?: string;
   websiteUrl?: string;
-  creditUrl?: string;  facebookUrl?: string;  testingUrl?: string;
+  creditUrl?: string;
+  facebookUrl?: string;
+  testingUrl?: string;
   screenshots?: ScreenshotList;
 };
 
@@ -95,7 +97,11 @@ const PROJECTS: Project[] = [
   {
     name: "Dayboard",
     subtitle: "Flutter day planner · Closed testing",
-    description: "Dayboard: A Calm Day Planner is a personal Flutter app for planning the day, with Clara, a local AI assistant that runs on the phone. It is currently in closed testing on Google Play.", tags: ["Flutter"], facebookUrl: "https://www.facebook.com/profile.php?id=61597643122091", testingUrl: "https://play.google.com/apps/testing/com.jerome.dayboard",
+    description: "Dayboard is a personal Flutter app for planning tasks on a daily timeline, with Clara, a chat and voice assistant. It is currently in closed testing on Google Play.",
+    tags: ["Flutter"],
+    websiteUrl: "https://dayboard.web.app/",
+    facebookUrl: "https://www.facebook.com/profile.php?id=61597643122091",
+    testingUrl: "https://play.google.com/apps/testing/com.jerome.dayboard",
   },
   {
     name: "SNHS",
@@ -149,7 +155,19 @@ function ProjectLinks({ project }: { project: Project }) {
           Live site
         </a>
       )}
-      {project.facebookUrl && (<a href={project.facebookUrl} aria-label={`Facebook page for ${project.name}`} className={linkStyle}><Globe className="size-4" aria-hidden="true" />Facebook</a>)} {project.testingUrl && (<a href={project.testingUrl} aria-label={`Google Play closed testing for ${project.name}`} className={linkStyle}><Globe className="size-4" aria-hidden="true" />Google Play closed testing</a>)} {project.repoUrl && (
+      {project.facebookUrl && (
+        <a href={project.facebookUrl} aria-label={`Facebook page for ${project.name}`} className={linkStyle}>
+          <Globe className="size-4" aria-hidden="true" />
+          Facebook
+        </a>
+      )}
+      {project.testingUrl && (
+        <a href={project.testingUrl} aria-label={`Google Play closed testing for ${project.name}`} className={linkStyle}>
+          <Globe className="size-4" aria-hidden="true" />
+          Google Play closed testing
+        </a>
+      )}
+      {project.repoUrl && (
         <a href={project.repoUrl} aria-label={`Source code for ${project.name}`} className={linkStyle}>
           <Github className="size-4" aria-hidden="true" />
           Source
