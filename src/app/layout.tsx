@@ -1,57 +1,70 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono, Inter, Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
+import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "./site";
 import "./globals.css";
 
-const inter = Inter({
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
   variable: "--font-body",
-  subsets: ["latin"],
+  weight: "100 900",
+  display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const spaceGrotesk = localFont({
+  src: "./fonts/space-grotesk-latin.woff2",
   variable: "--font-display",
-  subsets: ["latin"],
+  weight: "300 700",
+  display: "swap",
+  adjustFontFallback: "Arial",
 });
 
-const geistMono = Geist_Mono({
+const geistMono = localFont({
+  src: "./fonts/geist-mono-latin.woff2",
   variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: "100 900",
+  display: "swap",
+  adjustFontFallback: false,
+  preload: false,
 });
+
+const shareImage = {
+  url: "/social-card.png",
+  width: 1200,
+  height: 630,
+  alt: "Jerome Esteban, full-stack developer",
+};
 
 export const metadata: Metadata = {
-  title: "Jerome Esteban – Full-Stack Developer Portfolio",
-  description:
-    "Full-stack developer building clean, reliable web applications with modern tooling, glassmorphism UI, and a focus on usability.",
-  metadataBase: new URL("https://estebanjerome.vercel.app"),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Jerome Esteban – Full-Stack Developer Portfolio",
-    description:
-      "Showcasing projects, tech stack, and a thoughtful approach to building web experiences.",
-    url: "https://estebanjerome.vercel.app",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: "/",
     type: "website",
+    images: [shareImage],
   },
-  robots: {
-    index: true,
-    follow: true,
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [shareImage],
   },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
   viewportFit: "cover",
+  themeColor: "#050507",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body
-        className={`${inter.variable} ${spaceGrotesk.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={`${inter.variable} ${spaceGrotesk.variable} ${geistMono.variable} antialiased`}>
         {children}
       </body>
     </html>

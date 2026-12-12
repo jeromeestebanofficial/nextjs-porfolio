@@ -22,35 +22,6 @@ type Step = {
   accent: "cyan" | "violet";
 };
 
-function useTypewriter(text: string, active: boolean, speedMs = 16) {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    if (!active) return;
-    const id = window.setTimeout(() => setCount(0), 0);
-    let raf = 0;
-    let last = 0;
-
-    const tick = (t: number) => {
-      if (!last) last = t;
-      const elapsed = t - last;
-      if (elapsed >= speedMs) {
-        setCount((prev) => (prev >= text.length ? prev : prev + 1));
-        last = t;
-      }
-      raf = window.requestAnimationFrame(tick);
-    };
-
-    raf = window.requestAnimationFrame(tick);
-    return () => {
-      window.clearTimeout(id);
-      window.cancelAnimationFrame(raf);
-    };
-  }, [active, speedMs, text.length]);
-
-  return text.slice(0, count);
-}
-
 function MagneticIcon({
   children,
   strength = 14,
@@ -180,25 +151,12 @@ function StepCard({
       onActive(index);
     }
   }, [focused, index, onActive]);
-  const typed = useTypewriter(step.description, inView, 14);
 
   const side = index % 2 === 0 ? "left" : "right";
   const align =
     side === "left"
       ? "lg:justify-self-start lg:pr-10"
       : "lg:justify-self-end lg:pl-10";
-
-  const cardEnter =
-    side === "left"
-      ? { opacity: 1, y: 0, x: 0 }
-      : { opacity: 1, y: 0, x: 0 };
-
-  const cardInitial = side === "left" ? { opacity: 0, y: 14, x: -10 } : { opacity: 0, y: 14, x: 10 };
-
-  const glowClass =
-    step.accent === "cyan"
-      ? "shadow-[0_0_0px_rgba(6,182,212,0.0)]"
-      : "shadow-[0_0_0px_rgba(124,58,237,0.0)]";
 
   const wakeGlow =
     step.accent === "cyan"
@@ -220,16 +178,12 @@ function StepCard({
         <div className="h-4 w-4 rounded-full border border-white/15 bg-white/8 backdrop-blur-xl" />
       </div>
 
-      <motion.div
+      <div
         ref={ref}
-        initial={cardInitial}
-        whileInView={cardEnter}
-        viewport={{ once: true, amount: 0.45 }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
         className={`relative lg:col-span-1 ${side === "left" ? "lg:col-start-1" : "lg:col-start-3"}`}
       >
         <div className="pointer-events-none absolute -inset-8 opacity-0 blur-2xl transition-opacity duration-500 lg:opacity-100" />
-        <div className={`relative overflow-hidden rounded-xl glass-2026 p-4 sm:p-5 ${glowClass}`}>
+        <div className="relative overflow-hidden rounded-xl glass-2026 p-4 sm:p-5">
           <div className="pointer-events-none absolute inset-[-40%] opacity-55 [background:radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.12),transparent_55%)]" />
 
           <div className="relative flex items-start gap-3">
@@ -270,19 +224,16 @@ function StepCard({
             </MagneticIcon>
 
             <div className="min-w-0">
-              <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-zinc-400">
+              <h3 className="font-mono text-xs uppercase tracking-wider text-zinc-200">
                 {step.title}
-              </p>
+              </h3>
               <p className="mt-2 text-sm leading-relaxed text-zinc-200">
-                {typed}
-                <span className="inline-block w-2 align-baseline text-zinc-500">
-                  {inView && typed.length < step.description.length ? "|" : ""}
-                </span>
+                {step.description}
               </p>
             </div>
           </div>
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 }
@@ -336,12 +287,14 @@ export function ThinkingProcessLoop() {
     <section
       ref={sectionRef}
       id="thinking"
+      tabIndex={-1}
+      aria-labelledby="thinking-title"
       className="relative scroll-mt-24 py-10 sm:py-14"
     >
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:items-start">
         <div className="space-y-4 lg:sticky lg:top-28">
           <SectionLabel index="02" label="Process" />
-          <RevealHeading text="How I Think" accent="Think" />
+          <RevealHeading id="thinking-title" text="How I Think" accent="Think" />
 
           <MorphGlyph steps={steps} active={activeStep} />
         </div>

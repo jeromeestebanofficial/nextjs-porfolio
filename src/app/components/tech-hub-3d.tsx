@@ -1,8 +1,8 @@
 "use client";
 
 import { Canvas } from "@react-three/fiber";
-import { Float, Html, Line, OrbitControls, Stars } from "@react-three/drei";
-import { useMemo, useState } from "react";
+import { Float, Html, Line, OrbitControls } from "@react-three/drei";
+import { useMemo } from "react";
 
 type ToolNode = {
   name: string;
@@ -12,23 +12,23 @@ type ToolNode = {
 };
 
 const TOOL_NODES: ToolNode[] = [
-  { name: "HTML", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg", color: "#f97316", position: [-1.6, 1.8, -0.5] },
-  { name: "CSS", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg", color: "#3b82f6", position: [-0.9, -1.8, 0.65] },
-  { name: "JavaScript", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg", color: "#eab308", position: [0.05, 2.0, 1.1] },
-  { name: "Next.js", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg", color: "#a1a1aa", position: [0.9, 0.9, -0.95] },
-  { name: "Node.js", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg", color: "#22c55e", position: [1.65, -1.35, 0.3] },
-  { name: "Express", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg", color: "#d4d4d8", position: [0.3, -2.0, -1.1] },
-  { name: "Laravel", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg", color: "#ef4444", position: [-1.3, 2.2, 0.45] },
-  { name: "PHP", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg", color: "#8b5cf6", position: [-1.95, 0.0, 0.25] },
-  { name: "MySQL", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg", color: "#0ea5e9", position: [1.2, 2.0, 0.9] },
-  { name: "Python", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg", color: "#38bdf8", position: [-0.7, -1.6, -0.1] },
-  { name: "Docker", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg", color: "#06b6d4", position: [0.1, -1.75, 1.0] },
-  { name: "GitHub", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg", color: "#94a3b8", position: [1.9, 1.5, -0.2] },
-  { name: "Bootstrap", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg", color: "#a855f7", position: [-1.05, 0.5, 0.95] },
-  { name: "Bulma", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bulma/bulma-plain.svg", color: "#22c55e", position: [-0.25, 1.9, -0.85] },
-  { name: "PuTTY", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/putty/putty-original.svg", color: "#facc15", position: [1.7, 0.3, -0.85] },
-  { name: "FileZilla", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/filezilla/filezilla-plain.svg", color: "#ef4444", position: [0.55, -0.85, 1.45] },
-  { name: "Postman", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg", color: "#fb923c", position: [1.0, -1.6, 1.15] },
+  { name: "HTML", logo: "/tool-icons/html5-original.svg", color: "#f97316", position: [-1.6, 1.8, -0.5] },
+  { name: "CSS", logo: "/tool-icons/css3-original.svg", color: "#3b82f6", position: [-0.9, -1.8, 0.65] },
+  { name: "JavaScript", logo: "/tool-icons/javascript-original.svg", color: "#eab308", position: [0.05, 2.0, 1.1] },
+  { name: "Next.js", logo: "/tool-icons/nextjs-original.svg", color: "#a1a1aa", position: [0.9, 0.9, -0.95] },
+  { name: "Node.js", logo: "/tool-icons/nodejs-original.svg", color: "#22c55e", position: [1.65, -1.35, 0.3] },
+  { name: "Express", logo: "/tool-icons/express-original.svg", color: "#d4d4d8", position: [0.3, -2.0, -1.1] },
+  { name: "Laravel", logo: "/tool-icons/laravel-original.svg", color: "#ef4444", position: [-1.3, 2.2, 0.45] },
+  { name: "PHP", logo: "/tool-icons/php-original.svg", color: "#8b5cf6", position: [-1.95, 0.0, 0.25] },
+  { name: "MySQL", logo: "/tool-icons/mysql-original.svg", color: "#0ea5e9", position: [1.2, 2.0, 0.9] },
+  { name: "Python", logo: "/tool-icons/python-original.svg", color: "#38bdf8", position: [-0.7, -1.6, -0.1] },
+  { name: "Docker", logo: "/tool-icons/docker-original.svg", color: "#06b6d4", position: [0.1, -1.75, 1.0] },
+  { name: "GitHub", logo: "/tool-icons/github-original.svg", color: "#94a3b8", position: [1.9, 1.5, -0.2] },
+  { name: "Bootstrap", logo: "/tool-icons/bootstrap-original.svg", color: "#a855f7", position: [-1.05, 0.5, 0.95] },
+  { name: "Bulma", logo: "/tool-icons/bulma-plain.svg", color: "#22c55e", position: [-0.25, 1.9, -0.85] },
+  { name: "PuTTY", logo: "/tool-icons/putty-original.svg", color: "#facc15", position: [1.7, 0.3, -0.85] },
+  { name: "FileZilla", logo: "/tool-icons/filezilla-original.svg", color: "#ef4444", position: [0.55, -0.85, 1.45] },
+  { name: "Postman", logo: "/tool-icons/postman-original.svg", color: "#fb923c", position: [1.0, -1.6, 1.15] },
 ];
 
 const CONNECTIONS: Array<[number, number]> = [
@@ -58,23 +58,7 @@ const CONNECTIONS: Array<[number, number]> = [
   [2, 16],
 ];
 
-function LogoNodeCard({
-  tool,
-  index,
-  hovered,
-  selected,
-  setHovered,
-  setSelected,
-}: {
-  tool: ToolNode;
-  index: number;
-  hovered: number | null;
-  selected: number | null;
-  setHovered: (v: number | null) => void;
-  setSelected: (v: number | null) => void;
-}) {
-  const isActive = hovered === index || selected === index;
-
+function LogoNodeCard({ tool, index }: { tool: ToolNode; index: number }) {
   return (
     <Float speed={1 + (index % 3) * 0.25} rotationIntensity={0.14} floatIntensity={0.85}>
       <group position={tool.position}>
@@ -84,7 +68,9 @@ function LogoNodeCard({
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={tool.logo}
-                alt={`${tool.name} logo`}
+                alt=""
+                width={20}
+                height={20}
                 className="h-5 w-5 object-contain"
                 draggable={false}
                 loading="lazy"
@@ -102,9 +88,6 @@ function LogoNodeCard({
 }
 
 function NodeConstellation() {
-  const [hovered, setHovered] = useState<number | null>(null);
-  const [selected, setSelected] = useState<number | null>(null);
-
   const lines = useMemo(
     () =>
       CONNECTIONS.map(([a, b], i) => (
@@ -133,10 +116,6 @@ function NodeConstellation() {
             key={tool.name}
             tool={tool}
             index={index}
-            hovered={hovered}
-            selected={selected}
-            setHovered={setHovered}
-            setSelected={setSelected}
           />
         ))}
       </group>
@@ -160,7 +139,8 @@ export function TechHub3D() {
     <div className="relative w-full h-[260px] sm:h-[320px] md:h-[360px] lg:h-[100%]">
       <Canvas
         camera={{ position: [0, 0, 7], fov: 48 }}
-        dpr={[1.25, 2]}
+        dpr={[1, 1.5]}
+        fallback={null}
         gl={{ antialias: true, alpha: true }}
         onCreated={({ gl }) => {
           gl.setClearColor(0x000000, 0);
