@@ -42,9 +42,7 @@ export function Process() {
       </Reveal>
 
       <Reveal delay={0.05}>
-        <ol className="relative mt-14 grid gap-10 md:mt-20 md:grid-cols-4 md:gap-8">
-          {/* One hairline joins the steps on wide screens */}
-          <span aria-hidden className="absolute left-0 right-0 top-[5px] hidden h-px bg-line md:block" />
+        <ol className="relative mt-14 grid gap-10 md:mt-20 md:grid-cols-4 md:gap-8 md:before:absolute md:before:inset-x-0 md:before:top-[5px] md:before:h-px md:before:bg-line">
           {STEPS.map((step, i) => (
             <li key={step.title} className="relative grid grid-cols-[28px_1fr] gap-x-3 md:block">
               <span
@@ -54,7 +52,7 @@ export function Process() {
                 }`}
               />
               <div className="md:mt-6">
-                <p className="font-mono text-[12px] tabular-nums text-muted">
+                <p className="font-mono text-[13px] tabular-nums text-muted">
                   {String(i + 1).padStart(2, "0")}
                 </p>
                 <h3 className="mt-2 text-[19px] font-semibold tracking-[-0.025em]">{step.title}</h3>

@@ -62,15 +62,14 @@ function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const firstRender = useRef(true);
+  const previousStep = useRef(step);
 
   // Move focus to the step heading so keyboard and screen reader users follow along.
   useEffect(() => {
-    if (firstRender.current) {
-      firstRender.current = false;
-      return;
+    if (previousStep.current !== step || status === "sent") {
+      headingRef.current?.focus();
     }
-    headingRef.current?.focus();
+    previousStep.current = step;
   }, [step, status]);
 
   const canContinue = step === 1 ? service !== null : step === 2 ? Boolean(date && time) : true;
@@ -134,7 +133,6 @@ function ContactForm() {
   const motionProps = {
     initial: { opacity: 0, y: 8 },
     animate: { opacity: 1, y: 0 },
-    exit: { opacity: 0, y: -8 },
     transition: { duration: 0.22, ease: [0.22, 1, 0.36, 1] as const },
   };
 
@@ -146,7 +144,7 @@ function ContactForm() {
             <path d="M5 10.5l3.2 3L15 7" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </span>
-        <h3 ref={headingRef} tabIndex={-1} className="mt-5 text-[22px] font-semibold tracking-[-0.025em] outline-none">
+        <h3 ref={headingRef} tabIndex={-1} className="mt-5 text-[22px] font-semibold tracking-[-0.025em] scroll-mt-3">
           Request sent.
         </h3>
         <p className="mt-2 max-w-[40ch] text-[15px] text-ink-2">
@@ -160,9 +158,9 @@ function ContactForm() {
   }
 
   return (
-    <form onSubmit={submit} noValidate={step !== 3} className="rounded-[20px] bg-well p-5 sm:p-6 md:p-8">
+    <form onSubmit={submit} noValidate={step === 1} className="min-w-0 rounded-[20px] bg-well p-5 sm:p-6 md:p-8">
       <div className="flex items-center justify-between gap-4">
-        <p className="font-mono text-[12px] tabular-nums text-muted">Step {step} of 3</p>
+        <p className="font-mono text-[13px] tabular-nums text-muted">Step {step} of 3</p>
         <div className="flex gap-1.5" aria-hidden>
           {[1, 2, 3].map((n) => (
             <span
@@ -176,14 +174,14 @@ function ContactForm() {
       <h3
         ref={headingRef}
         tabIndex={-1}
-        className="mt-4 text-[22px] font-semibold tracking-[-0.025em] outline-none"
+        className="mt-4 text-[22px] font-semibold tracking-[-0.025em] scroll-mt-3"
       >
         {STEP_TITLES[step]}
       </h3>
 
       <div className="mt-6 min-h-[296px]">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div key={step} {...motionProps}>
+        <AnimatePresence initial={false}>
+          <motion.div key={step} className="contact-step" {...motionProps}>
             {step === 1 ? (
               <fieldset>
                 <legend className="sr-only">Service</legend>
@@ -313,7 +311,7 @@ function ContactForm() {
         </p>
       ) : null}
 
-      <div className="mt-6 flex items-center justify-between gap-3">
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
         {step > 1 ? (
           <button type="button" onClick={() => setStep((s) => (s - 1) as Step)} className="btn btn-quiet">
             Back
@@ -324,7 +322,7 @@ function ContactForm() {
         <button type="submit" disabled={!canContinue || status === "sending"} className="btn btn-primary min-w-[132px]">
           {step < 3 ? "Continue" : status === "sending" ? (
             <>
-              <svg viewBox="0 0 20 20" className="h-4 w-4 animate-spin" fill="none" aria-hidden>
+              <svg viewBox="0 0 20 20" className="h-4 w-4 motion-safe:animate-spin" fill="none" aria-hidden>
                 <circle cx="10" cy="10" r="7" stroke="currentColor" strokeOpacity="0.3" strokeWidth="2" />
                 <path d="M17 10a7 7 0 0 0-7-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
               </svg>
@@ -343,7 +341,7 @@ export function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="sheet px-5 py-16 sm:px-8 md:px-12 md:py-24">
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
-        <Reveal className="lg:col-span-5">
+        <Reveal className="min-w-0 lg:col-span-5">
           <p className="t-label">Contact</p>
           <h2 id="contact-title" className="t-h2 mt-4 max-w-[12ch]">
             Let&apos;s build something <span className="mark">together</span>.
@@ -359,13 +357,13 @@ export function Contact() {
               { term: "GitHub", value: "jeromeestebanofficial", href: CONTACT.github },
               { term: "LinkedIn", value: "jeromeestebanofficial", href: CONTACT.linkedin },
             ].map((row) => (
-              <div key={row.term} className="flex items-baseline justify-between gap-4 border-b border-line py-3.5">
+              <div key={row.term} className="flex items-baseline justify-between gap-4 border-b border-line py-1">
                 <dt className="text-[14px] text-muted">{row.term}</dt>
                 <dd className="min-w-0">
                   <a
                     href={row.href}
                     {...(row.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
-                    className="link-arrow text-[14.5px] [overflow-wrap:anywhere]"
+                    className="link-arrow min-h-11 text-[14.5px] [overflow-wrap:anywhere]"
                   >
                     {row.value}
                   </a>

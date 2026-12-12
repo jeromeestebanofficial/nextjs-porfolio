@@ -1,6 +1,6 @@
 import { CONTACT, SECTIONS } from "../content/projects";
 
-const linkClass = "text-[14.5px] text-white/70 transition-colors hover:text-white";
+const linkClass = "inline-flex min-h-11 items-center text-[14.5px] text-white/75 transition-colors hover:text-white hover:underline";
 
 export function SiteFooter() {
   return (
@@ -8,7 +8,7 @@ export function SiteFooter() {
       <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <p className="text-[22px] font-semibold tracking-[-0.03em]">Jerome Esteban</p>
-          <p className="mt-2 max-w-[34ch] text-[14.5px] leading-relaxed text-white/60">
+          <p className="mt-2 max-w-[34ch] text-[14.5px] leading-relaxed text-white/75">
             Full-stack developer building clean, fast web apps with Laravel, Next.js and Node.
           </p>
           <a href="#contact" className="btn mt-6 bg-white text-ink hover:opacity-90">
@@ -17,8 +17,8 @@ export function SiteFooter() {
         </div>
 
         <nav aria-label="Footer" className="lg:col-span-2 lg:col-start-6">
-          <h2 className="text-[13px] font-medium text-white/45">Sections</h2>
-          <ul className="mt-4 space-y-2.5">
+          <h2 className="text-sm font-medium text-white/85">Sections</h2>
+          <ul className="mt-2">
             {SECTIONS.map((section) => (
               <li key={section.id}>
                 <a href={`#${section.id}`} className={linkClass}>
@@ -30,8 +30,8 @@ export function SiteFooter() {
         </nav>
 
         <div className="lg:col-span-2">
-          <h2 className="text-[13px] font-medium text-white/45">Elsewhere</h2>
-          <ul className="mt-4 space-y-2.5">
+          <h2 className="text-sm font-medium text-white/85">Elsewhere</h2>
+          <ul className="mt-2">
             <li>
               <a href={CONTACT.github} target="_blank" rel="noreferrer" className={linkClass}>
                 GitHub
@@ -46,8 +46,8 @@ export function SiteFooter() {
         </div>
 
         <div className="lg:col-span-3">
-          <h2 className="text-[13px] font-medium text-white/45">Contact</h2>
-          <ul className="mt-4 space-y-2.5 text-[14.5px] text-white/70">
+          <h2 className="text-sm font-medium text-white/85">Contact</h2>
+          <ul className="mt-2 text-[14.5px] text-white/70">
             <li>
               <a href={`mailto:${CONTACT.email}`} className={`${linkClass} [overflow-wrap:anywhere]`}>
                 {CONTACT.email}
@@ -59,7 +59,7 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="mt-16 flex flex-col gap-2 border-t border-white/12 pt-6 text-[13px] text-white/45 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-16 flex flex-col gap-2 border-t border-white/12 pt-6 text-sm text-white/75 sm:flex-row sm:items-center sm:justify-between">
         <p>© {new Date().getFullYear()} Jerome Esteban</p>
         <p>Built with Next.js and Tailwind CSS</p>
       </div>

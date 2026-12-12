@@ -6,7 +6,7 @@ import { useEffect, useState, type RefObject } from "react";
  * Frame loop for a 3D canvas: runs only while the canvas is on screen,
  * and renders on demand (a single still frame) for reduced-motion users.
  */
-export function useRenderLoop(ref: RefObject<HTMLElement | null>) {
+export function useRenderLoop(ref: RefObject<HTMLElement | null>, paused = false) {
   const [visible, setVisible] = useState(false);
   const [reduced, setReduced] = useState(false);
 
@@ -28,6 +28,6 @@ export function useRenderLoop(ref: RefObject<HTMLElement | null>) {
     return () => observer.disconnect();
   }, [ref]);
 
-  const frameloop: "always" | "demand" | "never" = reduced ? "demand" : visible ? "always" : "never";
+  const frameloop: "always" | "demand" | "never" = reduced || paused ? "demand" : visible ? "always" : "never";
   return { frameloop, reduced };
 }
