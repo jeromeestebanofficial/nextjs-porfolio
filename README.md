@@ -2,7 +2,7 @@
 
 Personal portfolio website of Jerome Esteban, showcasing projects, skills, and experience. Built with Next.js, TypeScript, and Tailwind CSS, and deployed on Vercel.
 
-**Live site:** https://jeromeesteban.vercel.app/
+**Live site:** https://estebanjerome.vercel.app/
 
 ## Tech Stack
 
