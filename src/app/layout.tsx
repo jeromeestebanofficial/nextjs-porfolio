@@ -1,56 +1,40 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
-import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "./site";
+import { Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 
-const inter = localFont({
-  src: "./fonts/inter-latin.woff2",
-  variable: "--font-body",
-  weight: "100 900",
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
   display: "swap",
 });
 
-const spaceGrotesk = localFont({
-  src: "./fonts/space-grotesk-latin.woff2",
-  variable: "--font-display",
-  weight: "300 700",
-  display: "swap",
-  adjustFontFallback: "Arial",
-});
-
-const geistMono = localFont({
-  src: "./fonts/geist-mono-latin.woff2",
+const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
-  weight: "100 900",
+  subsets: ["latin"],
   display: "swap",
-  adjustFontFallback: false,
-  preload: false,
 });
 
-const shareImage = {
-  url: "/social-card.png",
-  width: 1200,
-  height: 630,
-  alt: "Jerome Esteban, full-stack developer",
-};
+const description =
+  "Jerome Esteban is a full-stack developer building clean, fast web apps end to end. Explore projects including Tuluyan, a student housing finder in the Philippines.";
 
 export const metadata: Metadata = {
-  title: SITE_TITLE,
-  description: SITE_DESCRIPTION,
-  metadataBase: new URL(SITE_URL),
-  alternates: { canonical: "/" },
+  title: "Jerome Esteban, full-stack developer",
+  description,
+  metadataBase: new URL("https://estebanjerome.vercel.app"),
   openGraph: {
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    url: "/",
+    title: "Jerome Esteban, full-stack developer",
+    description,
+    url: "https://estebanjerome.vercel.app",
     type: "website",
-    images: [shareImage],
+    images: [{ url: "/social-card.png", width: 1200, height: 630, alt: "Jerome Esteban, full-stack developer" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    images: [shareImage],
+    images: ["/social-card.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
@@ -58,15 +42,17 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#050507",
+  themeColor: "#f2f1ee",
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} ${spaceGrotesk.variable} ${geistMono.variable} antialiased`}>
-        {children}
-      </body>
+      <body className={`${inter.variable} ${geistMono.variable} antialiased`}>{children}</body>
     </html>
   );
 }
