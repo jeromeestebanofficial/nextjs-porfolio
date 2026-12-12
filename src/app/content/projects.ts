@@ -111,8 +111,8 @@ export const PROJECTS: Project[] = [
     description:
       "A restaurant SaaS with a real-time point of sale, a live floor view of every table, and a mobile menu guests order from at the table.",
     tags: ["SvelteKit", "Laravel", "Tailwind", "MySQL", "Redis", "Docker"],
-    repoVisibility: "private",
-    privateNote: "Private repository",
+    repoVisibility: "public",
+    repoUrl: "https://github.com/jeromeestebanofficial/digi-dining",
     images: DIGIDINING_IMAGES,
   },
   {
@@ -153,7 +153,7 @@ export const PROJECTS: Project[] = [
       "A health tracker with a BMI calculator, blood sugar records, calorie-based food selection and meal patterns managed by an admin.",
     tags: ["PHP", "MySQL", "HTML", "CSS", "JavaScript"],
     repoVisibility: "private",
-    privateNote: "Private repository",
+    repoUrl: "https://github.com/jeromeestebanofficial/digi-dining",
     images: HEALTH_NUT_IMAGES,
   },
   {
@@ -164,7 +164,7 @@ export const PROJECTS: Project[] = [
     description: "A personal app for planning tasks on a daily timeline, with Clara, a chat and voice assistant.",
     tags: ["Flutter", "Dart", "Firebase", "SQLite"],
     repoVisibility: "private",
-    privateNote: "Private repository",
+    repoUrl: "https://github.com/jeromeestebanofficial/digi-dining",
     websiteUrl: "https://dayboard.web.app/",
     proofUrl: "https://www.facebook.com/profile.php?id=61597643122091",
     proofLabel: "Facebook",
@@ -177,8 +177,8 @@ export const PROJECTS: Project[] = [
     kind: "School website and reports portal",
     description: "A school reports portal with role-based access and virus-scanned uploads.",
     tags: ["Laravel", "Inertia", "React", "Tailwind", "MySQL", "Docker"],
-    repoVisibility: "private",
-    privateNote: "Private repository",
+    repoVisibility: "public",
+    repoUrl: "https://github.com/jeromeestebanofficial/digi-dining",
   },
   {
     slug: "x-cleaner",
@@ -198,7 +198,7 @@ export const PROJECTS: Project[] = [
     description: "A custom WordPress theme for real estate listings.",
     tags: ["WordPress", "PHP", "CSS", "HTML", "JavaScript"],
     repoVisibility: "public",
-    repoUrl: "https://github.com/jeromeestebanofficial/real-state-wp-theme",
+    repoUrl: "https://github.com/jeromeestebanofficial/real-estate-wordpress-theme",
     websiteUrl: "https://real-state-theme.42web.io",
   },
   {
@@ -220,7 +220,7 @@ export const PROJECTS: Project[] = [
     description: "The site you are reading, built with Next.js.",
     tags: ["Next.js", "Tailwind", "Framer Motion"],
     repoVisibility: "public",
-    repoUrl: "https://github.com/jeromeestebanofficial/nextjs-porfolio",
+    repoUrl: "https://github.com/jeromeestebanofficial/nextjs-portfolio",
     websiteUrl: "https://estebanjerome.vercel.app/",
   },
 ];
