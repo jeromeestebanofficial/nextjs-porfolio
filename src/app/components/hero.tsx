@@ -2,7 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { CONTACT, FEATURED, PROJECTS } from "../content/projects";
 import { RESUME_URL } from "../site";
-import { HeroSculpture } from "./three/hero-sculpture";
+import { HeroOrbit } from "./hero-orbit";
 
 /** Index of selected work: the first thing a visitor can act on. */
 function WorkIndex() {
@@ -65,19 +65,11 @@ export function Hero() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_100%_0%,rgba(255,206,160,0.38),transparent_70%)]"
       />
 
-      <div className="relative grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-10">
+      <div className="relative grid gap-10 lg:grid-cols-12">
         <div className="relative z-10 min-w-0 lg:col-span-7">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[13.5px] text-ink-2">
-            <span className="flex items-center gap-2 font-medium">
-              <span aria-hidden className="h-2 w-2 rounded-full bg-success" />
-              Available for freelance and contract work
-            </span>
-            <span className="text-muted">Working remotely, {CONTACT.timezone}</span>
-          </div>
-
           <h1
             id="hero-title"
-            className="mt-6 text-[clamp(3.25rem,1.4rem+8vw,8.5rem)] font-semibold leading-[0.88] tracking-[-0.06em]"
+            className="text-[clamp(3.25rem,1.4rem+8vw,8.5rem)] font-semibold leading-[0.88] tracking-[-0.06em]"
           >
             Jerome
             <br />
@@ -114,11 +106,9 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="relative min-w-0 lg:col-span-5 lg:pt-40 xl:pt-48">
-          <HeroSculpture className="pointer-events-none absolute right-6 top-0 z-0 hidden size-40 lg:block xl:right-10 xl:size-48" />
-          <div className="relative z-10">
-            <WorkIndex />
-          </div>
+        <div className="min-w-0 space-y-7 lg:col-span-5">
+          <HeroOrbit />
+          <WorkIndex />
         </div>
       </div>
     </section>

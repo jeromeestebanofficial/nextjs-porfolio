@@ -16,7 +16,7 @@ import { useRenderLoop } from "./use-render-loop";
 
 type Node = {
   name: string;
-  icon: string;
+  icon?: string;
   group: SkillGroupId;
   position: [number, number, number];
 };
@@ -25,7 +25,7 @@ const RADIUS = 2.25;
 
 function buildNodes(): Node[] {
   const flat = SKILL_GROUPS.flatMap((group) =>
-    group.skills.filter((s) => s.icon).map((s) => ({ name: s.name, icon: s.icon!, group: group.id })),
+    group.skills.map((skill) => ({ ...skill, group: group.id })),
   );
   const golden = Math.PI * (3 - Math.sqrt(5));
   return flat.map((node, i) => {
@@ -90,18 +90,22 @@ function Constellation({ active, still }: { active: SkillGroupId | null; still: 
         return (
           <Html key={node.name} position={node.position} center zIndexRange={dim ? [20, 0] : [40, 21]} style={{ pointerEvents: "none" }}>
             <div
-              className="grid size-8 place-items-center rounded-[10px] bg-white shadow-[0_1px_2px_rgba(10,10,10,0.08),0_6px_16px_-6px_rgba(10,10,10,0.25)] ring-1 ring-black/[0.06] transition-[opacity,filter] duration-300 motion-reduce:transition-none sm:size-10"
+              className="grid h-8 min-w-8 place-items-center rounded-[10px] bg-white px-1 text-[10px] font-semibold shadow-[0_1px_2px_rgba(10,10,10,0.08),0_6px_16px_-6px_rgba(10,10,10,0.25)] ring-1 ring-black/[0.06] transition-[opacity,filter] duration-300 motion-reduce:transition-none sm:h-10 sm:min-w-10"
               style={{ opacity: dim ? 0.22 : 1, filter: dim ? "grayscale(1)" : "none" }}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={`${ICON_BASE}/${node.icon}.svg`}
-                alt=""
-                className="size-[22px] object-contain"
-                draggable={false}
-                loading="lazy"
-                decoding="async"
-              />
+              {node.icon ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={`${ICON_BASE}/${node.icon}.svg`}
+                  alt=""
+                  className="size-[22px] object-contain"
+                  draggable={false}
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                node.name
+              )}
             </div>
           </Html>
         );
