@@ -79,7 +79,7 @@ export function CursorFollower() {
 }
 
 const MARQUEE_TOP = ["Laravel", "Next.js", "Node.js", "PHP", "MySQL", "JavaScript", "Express", "Docker"];
-const MARQUEE_BOTTOM = ["REST APIs", "Real-time Systems", "Clean UI", "Automation", "AI Integration", "Responsive Design"];
+const MARQUEE_BOTTOM = ["REST APIs", "Real-time Systems", "Clean UI", "Automation", "Responsive Design"];
 
 function MarqueeRow({ items, reverse, outline }: { items: string[]; reverse?: boolean; outline?: boolean }) {
   // The list is rendered twice so the -50% translate loops seamlessly.
@@ -115,7 +115,7 @@ export function TechMarquee() {
   const skewX = useTransform(smooth, [-2500, 0, 2500], [10, 0, -10], { clamp: true });
 
   return (
-    <div className="relative -rotate-2 overflow-hidden border-y border-white/10 bg-black/40 py-5 backdrop-blur-sm sm:py-7">
+    <div aria-hidden="true" className="relative -rotate-2 overflow-hidden border-y border-white/10 bg-black/40 py-5 backdrop-blur-sm sm:py-7">
       <motion.div style={{ skewX }} className="space-y-3">
         <MarqueeRow items={MARQUEE_TOP} />
         <MarqueeRow items={MARQUEE_BOTTOM} reverse outline />
@@ -174,32 +174,16 @@ export function SectionDivider() {
   );
 }
 
-/** Heading whose words rise out of a mask, one after another, when scrolled into view. */
-export function RevealHeading({ text, accent }: { text: string; accent?: string }) {
-  const words = text.split(" ");
-  // The observer lives on the heading itself: the words start clipped, so they can't be observed.
+/** Keeps section headings readable as soon as the page renders. */
+export function RevealHeading({ id, text, accent }: { id?: string; text: string; accent?: string }) {
   return (
-    <motion.h2
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.6 }}
-      transition={{ staggerChildren: 0.08 }}
-      className="text-[2.1rem] font-black leading-[1.05] tracking-tight text-white sm:text-5xl md:text-[3.4rem]"
-    >
-      {words.map((word, index) => (
-        <span key={`${word}-${index}`} className="mr-[0.25em] inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom">
-          <motion.span
-            className={`inline-block ${word === accent ? "accent-text" : ""}`}
-            variants={{
-              hidden: { y: "110%" },
-              visible: { y: "0%", transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } },
-            }}
-          >
-            {word}
-          </motion.span>
+    <h2 id={id} className="text-[2.1rem] font-black leading-[1.05] tracking-tight text-white sm:text-5xl md:text-[3.4rem]">
+      {text.split(" ").map((word, index) => (
+        <span key={index} className={word === accent ? "accent-text" : undefined}>
+          {index > 0 && " "}{word}
         </span>
       ))}
-    </motion.h2>
+    </h2>
   );
 }
 

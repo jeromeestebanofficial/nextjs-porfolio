@@ -29,7 +29,7 @@ h3,
 /* ---------- Motion system ---------- */
 
 .accent-text {
-  background-image: linear-gradient(120deg, #22d3ee 0%, #8b5cf6 30%, #ec4899 60%, #f59e0b 85%, #22d3ee 100%);
+  background-image: linear-gradient(120deg, #67e8f9 0%, #c4b5fd 30%, #f9a8d4 60%, #fcd34d 85%, #67e8f9 100%);
   background-size: 260% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -491,4 +491,68 @@ h3,
 .reel-mask {
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+:where(a, button, input, textarea, select, [tabindex="0"]):focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  border-radius: 0.5rem;
+  background: #0b0b10;
+  color: white;
+  padding: 0.75rem 1rem;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.hero-orb {
+  background: radial-gradient(circle at 34% 24%, #a5f3fc, #6366f1 35%, #431c68 65%, #171322 88%);
+  box-shadow: inset -14px -15px 40px #090911, 0 0 65px rgba(139, 92, 246, 0.36);
+}
+
+.rdp-root.contact-calendar {
+  --rdp-accent-color: #67e8f9;
+  --rdp-day-width: 100%;
+  --rdp-day-height: 42px;
+  --rdp-day_button-width: 100%;
+  --rdp-day_button-height: 40px;
+  --rdp-nav_button-width: 44px;
+  --rdp-nav_button-height: 44px;
+  --rdp-outside-opacity: 0.72;
+  --rdp-disabled-opacity: 0.55;
+  --rdp-selected-border: 2px solid #67e8f9;
+  --rdp-today-color: #a5f3fc;
+}
+
+.contact-calendar :is(.rdp-months, .rdp-month, .rdp-month_grid) {
+  width: 100%;
+  max-width: none;
+}
+
+.contact-calendar .rdp-month_grid {
+  table-layout: fixed;
+}
+
+.contact-calendar .rdp-day_button:focus-visible {
+  outline-offset: -3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ping,
+  .sheen-layer {
+    animation: none !important;
+  }
 }

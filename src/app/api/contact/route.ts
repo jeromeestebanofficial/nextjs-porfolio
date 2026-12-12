@@ -1,15 +1,19 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { CONTACT_EMAIL } from "../../site";
 
-type ContactPayload = {
-  category?: string;
-  date?: string;
-  time?: string;
-  name?: string;
-  email?: string;
-  phone?: string;
-  extraInfo?: string;
-};
+function trimmed(value: unknown) {
+  return typeof value === "string" ? value.trim() : "";
+}
+
+function escapeHtml(value: string) {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
 
 function readRequiredEnv(key: string): string {
   const value = process.env[key];
@@ -20,20 +24,21 @@ function readRequiredEnv(key: string): string {
 }
 
 export async function POST(request: Request) {
-  let payload: ContactPayload;
+  let payload: unknown;
   try {
-    payload = (await request.json()) as ContactPayload;
+    payload = await request.json();
   } catch {
     return NextResponse.json({ error: "Invalid JSON payload." }, { status: 400 });
   }
 
-  const category = payload.category?.trim() ?? "";
-  const date = payload.date?.trim() ?? "";
-  const time = payload.time?.trim() ?? "";
-  const name = payload.name?.trim() ?? "";
-  const email = payload.email?.trim() ?? "";
-  const phone = payload.phone?.trim() ?? "";
-  const extraInfo = payload.extraInfo?.trim() ?? "";
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+    return NextResponse.json({ error: "Invalid contact details." }, { status: 400 });
+  }
+
+  const fields = payload as Record<string, unknown>;
+  const [category, date, time, name, email, phone, extraInfo] = [
+    fields.category, fields.date, fields.time, fields.name, fields.email, fields.phone, fields.extraInfo,
+  ].map(trimmed);
 
   if (!category || !date || !time || !name || !email) {
     return NextResponse.json(
@@ -42,7 +47,11 @@ export async function POST(request: Request) {
     );
   }
 
-  const toEmail = process.env.CONTACT_TO_EMAIL || "jeromeesteban.dev@gmail.com";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return NextResponse.json({ error: "Enter a valid email address." }, { status: 400 });
+  }
+
+  const toEmail = process.env.CONTACT_TO_EMAIL || CONTACT_EMAIL;
 
   try {
     const host = readRequiredEnv("SMTP_HOST");
@@ -85,14 +94,14 @@ export async function POST(request: Request) {
       html: `
         <div style="font-family:Arial,Helvetica,sans-serif;line-height:1.6;color:#111;">
           <h2 style="margin-bottom:8px;">New Service Request</h2>
-          <p><strong>Category:</strong> ${category}</p>
-          <p><strong>Date:</strong> ${safeDateLabel}</p>
-          <p><strong>Time:</strong> ${safeTimeLabel}</p>
-          <p><strong>Name:</strong> ${name}</p>
-          <p><strong>Email:</strong> ${email}</p>
-          <p><strong>Phone:</strong> ${phone || "Not provided"}</p>
+          <p><strong>Category:</strong> ${escapeHtml(category)}</p>
+          <p><strong>Date:</strong> ${escapeHtml(safeDateLabel)}</p>
+          <p><strong>Time:</strong> ${escapeHtml(safeTimeLabel)}</p>
+          <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+          <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+          <p><strong>Phone:</strong> ${escapeHtml(phone || "Not provided")}</p>
           <p style="margin-top:16px;"><strong>Additional information:</strong></p>
-          <p style="white-space:pre-wrap;">${extraInfo || "None provided"}</p>
+          <p style="white-space:pre-wrap;">${escapeHtml(extraInfo || "None provided")}</p>
         </div>
       `,
     });
@@ -114,13 +123,13 @@ export async function POST(request: Request) {
       ].join("\n"),
       html: `
         <div style="font-family:Arial,Helvetica,sans-serif;line-height:1.6;color:#111;">
-          <p>Hi ${name || "there"},</p>
+          <p>Hi ${escapeHtml(name || "there")},</p>
           <p>
             Thanks for reaching out — I’ve received your service request and will get back to you shortly.
           </p>
-          <p><strong>Category:</strong> ${category}</p>
-          <p><strong>Requested date:</strong> ${safeDateLabel}</p>
-          <p><strong>Requested time:</strong> ${safeTimeLabel}</p>
+          <p><strong>Category:</strong> ${escapeHtml(category)}</p>
+          <p><strong>Requested date:</strong> ${escapeHtml(safeDateLabel)}</p>
+          <p><strong>Requested time:</strong> ${escapeHtml(safeTimeLabel)}</p>
           <p style="margin-top:18px;">— Jerome</p>
         </div>
       `,
@@ -128,7 +137,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ ok: true });
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Failed to send message.";
-    return NextResponse.json({ error: message }, { status: 500 });
+    console.error("Contact delivery failed", error instanceof Error ? error.name : "Unknown error");
+    return NextResponse.json({ error: "Failed to send message." }, { status: 500 });
   }
 }
