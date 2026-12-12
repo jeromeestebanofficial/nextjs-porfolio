@@ -8,7 +8,9 @@ import { useEffect, useState, type RefObject } from "react";
  */
 export function useRenderLoop(ref: RefObject<HTMLElement | null>, paused = false) {
   const [visible, setVisible] = useState(false);
-  const [reduced, setReduced] = useState(false);
+  const [reduced, setReduced] = useState(
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
 
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");

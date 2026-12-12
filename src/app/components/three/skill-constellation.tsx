@@ -4,29 +4,16 @@ import { Html, Line, OrbitControls, OrthographicCamera } from "@react-three/drei
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useMemo, useRef, useState } from "react";
 import type * as THREE from "three";
-import { ICON_BASE, SKILL_GROUPS, type SkillGroupId } from "../../content/skills";
+import { SKILL_GROUPS, type Skill } from "../../content/skills";
+import { SkillIcon } from "../skill-icon";
 import { useRenderLoop } from "./use-render-loop";
 
-/*
-  The previous design's TechHub3D, rebuilt for the light theme. Nodes sit on
-  a Fibonacci sphere in group order, so each group forms its own band. The
-  skill columns beside it drive `active`: that group's tiles stay sharp, its
-  links turn cobalt, and the rest recede.
-*/
-
-type Node = {
-  name: string;
-  icon?: string;
-  group: SkillGroupId;
-  position: [number, number, number];
-};
+type Node = Skill & { position: [number, number, number] };
 
 const RADIUS = 2.25;
 
 function buildNodes(): Node[] {
-  const flat = SKILL_GROUPS.flatMap((group) =>
-    group.skills.map((skill) => ({ ...skill, group: group.id })),
-  );
+  const flat = SKILL_GROUPS.flatMap((group) => group.skills);
   const golden = Math.PI * (3 - Math.sqrt(5));
   return flat.map((node, i) => {
     const y = 1 - (i / (flat.length - 1)) * 2;
@@ -59,7 +46,17 @@ function buildLinks(nodes: Node[]) {
   return links;
 }
 
-function Constellation({ active, still }: { active: SkillGroupId | null; still: boolean }) {
+function Constellation({
+  active,
+  still,
+  onHover,
+  onFocus,
+}: {
+  active: string | null;
+  still: boolean;
+  onHover: (name: string | null) => void;
+  onFocus: (name: string | null) => void;
+}) {
   const group = useRef<THREE.Group>(null);
   const nodes = useMemo(() => buildNodes(), []);
   const links = useMemo(() => buildLinks(nodes), [nodes]);
@@ -71,45 +68,38 @@ function Constellation({ active, still }: { active: SkillGroupId | null; still: 
 
   return (
     <group ref={group} rotation={[0.18, 0.6, 0]}>
-      {links.map(([a, b]) => {
-        const lit = active !== null && nodes[a].group === active && nodes[b].group === active;
-        return (
-          <Line
-            key={`${a}-${b}`}
-            points={[nodes[a].position, nodes[b].position]}
-            color={lit ? "#2f45d1" : "#0a0a0a"}
-            lineWidth={lit ? 1.6 : 1}
-            transparent
-            opacity={lit ? 0.75 : active ? 0.06 : 0.13}
-          />
-        );
-      })}
+      {links.map(([a, b]) => (
+        <Line
+          key={`${a}-${b}`}
+          points={[nodes[a].position, nodes[b].position]}
+          color="#0a0a0a"
+          transparent
+          opacity={0.13}
+        />
+      ))}
 
-      {nodes.map((node) => {
-        const dim = active !== null && node.group !== active;
-        return (
-          <Html key={node.name} position={node.position} center zIndexRange={dim ? [20, 0] : [40, 21]} style={{ pointerEvents: "none" }}>
-            <div
-              className="grid h-8 min-w-8 place-items-center rounded-[10px] bg-white px-1 text-[10px] font-semibold shadow-[0_1px_2px_rgba(10,10,10,0.08),0_6px_16px_-6px_rgba(10,10,10,0.25)] ring-1 ring-black/[0.06] transition-[opacity,filter] duration-300 motion-reduce:transition-none sm:h-10 sm:min-w-10"
-              style={{ opacity: dim ? 0.22 : 1, filter: dim ? "grayscale(1)" : "none" }}
-            >
-              {node.icon ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={`${ICON_BASE}/${node.icon}.svg`}
-                  alt=""
-                  className="size-[22px] object-contain"
-                  draggable={false}
-                  loading="lazy"
-                  decoding="async"
-                />
-              ) : (
-                node.name
-              )}
-            </div>
-          </Html>
-        );
-      })}
+      {nodes.map(({ name, icon, position }) => (
+        <Html
+          key={name}
+          position={position}
+          center
+          zIndexRange={active === name ? [100, 100] : [40, 0]}
+          style={{ pointerEvents: "none" }}
+        >
+          <div
+            role="img"
+            aria-label={name}
+            tabIndex={0}
+            onPointerEnter={() => onHover(name)}
+            onPointerLeave={() => onHover(null)}
+            onFocus={() => onFocus(name)}
+            onBlur={() => onFocus(null)}
+            className="pointer-events-auto grid size-9 place-items-center rounded-control border border-line-strong bg-sheet shadow-float hover:border-accent focus-visible:border-accent"
+          >
+            <SkillIcon icon={icon} />
+          </div>
+        </Html>
+      ))}
     </group>
   );
 }
@@ -121,35 +111,69 @@ function MapCamera() {
   return <OrthographicCamera makeDefault position={[0, 0, 8]} zoom={diameter / (2 * RADIUS)} />;
 }
 
-export default function SkillConstellation({ active, paused }: { active: SkillGroupId | null; paused: boolean }) {
+function supportsWebGL() {
+  const context = document.createElement("canvas").getContext("webgl2");
+  context?.getExtension("WEBGL_lose_context")?.loseContext();
+  return context !== null;
+}
+
+export default function SkillConstellation() {
+  const [supported] = useState(supportsWebGL);
   const wrap = useRef<HTMLDivElement>(null);
-  const { frameloop, reduced } = useRenderLoop(wrap, paused);
-  // Client-only component (loaded with ssr: false), so window is available here.
-  const [finePointer] = useState(() => window.matchMedia("(pointer: fine)").matches);
+  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState<string | null>(null);
+  const [focused, setFocused] = useState<string | null>(null);
+  const active = hovered ?? focused;
+  const still = paused || active !== null;
+  const { frameloop, reduced } = useRenderLoop(wrap, still);
+
+  if (!supported) return null;
+
+  function focusTool(name: string | null) {
+    setFocused(name);
+    if (name !== null) setHovered(null);
+  }
 
   return (
-    <div ref={wrap} aria-hidden className="h-full w-full" style={{ touchAction: "pan-y" }}>
-      <Canvas
-        frameloop={frameloop}
-        dpr={[1, 1.75]}
-        gl={{ antialias: true, alpha: true }}
-        resize={{ offsetSize: true }}
-      >
-        <MapCamera />
-        <Constellation active={active} still={reduced || paused} />
-        {/* Drag to turn it on desktop; on touch screens the page keeps scrolling. */}
-        {finePointer ? (
+    <figure className="min-w-0 rounded-card border border-line bg-well p-4">
+      <figcaption className="mb-1 flex flex-wrap items-center gap-x-4 text-sm text-muted">
+        {!reduced && (
+          <button
+            type="button"
+            aria-pressed={paused}
+            onClick={() => setPaused((value) => !value)}
+            className="btn btn-quiet aria-pressed:bg-accent-tint"
+          >
+            Pause rotation
+          </button>
+        )}
+        <span>Drag to turn</span>
+      </figcaption>
+      <div ref={wrap} role="group" aria-label="Interactive tool constellation" className="relative isolate h-[440px] overflow-hidden">
+        <Canvas
+          frameloop={frameloop}
+          dpr={[1, 1.75]}
+          gl={{ antialias: true, alpha: true }}
+          resize={{ offsetSize: true }}
+        >
+          <MapCamera />
+          <Constellation active={active} still={reduced || still} onHover={setHovered} onFocus={focusTool} />
           <OrbitControls
             enableZoom={false}
             enablePan={false}
-            enableDamping={!reduced && !paused}
+            enableDamping={!reduced && !still}
             dampingFactor={0.12}
             rotateSpeed={0.6}
             minPolarAngle={Math.PI / 3}
             maxPolarAngle={(2 * Math.PI) / 3}
           />
-        ) : null}
-      </Canvas>
-    </div>
+        </Canvas>
+        {active && (
+          <p aria-hidden="true" className="pointer-events-none absolute bottom-2 left-1/2 z-[110] -translate-x-1/2 rounded-control bg-ink px-3 py-1.5 text-sm font-medium whitespace-nowrap text-white">
+            {active}
+          </p>
+        )}
+      </div>
+    </figure>
   );
 }
