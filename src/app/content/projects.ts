@@ -12,6 +12,7 @@ export type Project = {
   images?: string[];
   proofUrl?: string;
   proofLabel?: string;
+  testingUrl?: string;
 };
 
 const folder = (dir: string, files: string[]) =>
@@ -159,11 +160,15 @@ export const PROJECTS: Project[] = [
     slug: "dayboard",
     name: "Dayboard",
     title: "Day planner app",
-    kind: "Flutter mobile app",
-    description: "A calm day planner in Flutter with an AI assistant.",
+    kind: "Flutter day planner · Closed testing",
+    description: "A personal app for planning tasks on a daily timeline, with Clara, a chat and voice assistant.",
     tags: ["Flutter", "Dart", "Firebase", "SQLite"],
     repoVisibility: "private",
     privateNote: "Private repository",
+    websiteUrl: "https://dayboard.web.app/",
+    proofUrl: "https://www.facebook.com/profile.php?id=61597643122091",
+    proofLabel: "Facebook",
+    testingUrl: "https://play.google.com/apps/testing/com.jerome.dayboard",
   },
   {
     slug: "snhs",

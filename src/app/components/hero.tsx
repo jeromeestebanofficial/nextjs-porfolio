@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { CONTACT, FEATURED, PROJECTS } from "../content/projects";
+import { RESUME_URL } from "../site";
 import { HeroSculpture } from "./three/hero-sculpture";
 
 /** Index of selected work: the first thing a visitor can act on. */
@@ -98,6 +99,9 @@ export function Hero() {
             </a>
             <a href="#about" className="btn btn-quiet">
               About me
+            </a>
+            <a href={RESUME_URL} className="btn btn-quiet">
+              View résumé
             </a>
             <span className="flex w-full items-center gap-5 sm:ml-3 sm:w-auto sm:border-l sm:border-line sm:pl-5">
               <a href={CONTACT.github} target="_blank" rel="noreferrer" className="link-arrow text-[14px]">

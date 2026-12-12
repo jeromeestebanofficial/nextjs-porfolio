@@ -30,6 +30,11 @@ function ProjectLinks({ project, onOpen }: { project: Project; onOpen?: () => vo
           {project.proofLabel ?? "See more"} <ArrowUpRight aria-hidden className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
         </a>
       ) : null}
+      {project.testingUrl ? (
+        <a href={project.testingUrl} target="_blank" rel="noreferrer" className="link-arrow">
+          Google Play closed testing <ArrowUpRight aria-hidden className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
+        </a>
+      ) : null}
       {project.repoVisibility === "private" && project.privateNote ? (
         <span className="text-[13px] text-muted">{project.privateNote}</span>
       ) : null}
