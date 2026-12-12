@@ -153,7 +153,7 @@ export const PROJECTS: Project[] = [
       "A health tracker with a BMI calculator, blood sugar records, calorie-based food selection and meal patterns managed by an admin.",
     tags: ["PHP", "MySQL", "HTML", "CSS", "JavaScript"],
     repoVisibility: "private",
-    repoUrl: "https://github.com/jeromeestebanofficial/digi-dining",
+    privateNote: "Private repository",
     images: HEALTH_NUT_IMAGES,
   },
   {
@@ -164,7 +164,7 @@ export const PROJECTS: Project[] = [
     description: "A personal app for planning tasks on a daily timeline, with Clara, a chat and voice assistant.",
     tags: ["Flutter", "Dart", "Firebase", "SQLite"],
     repoVisibility: "private",
-    repoUrl: "https://github.com/jeromeestebanofficial/digi-dining",
+    privateNote: "Private repository",
     websiteUrl: "https://dayboard.web.app/",
     proofUrl: "https://www.facebook.com/profile.php?id=61597643122091",
     proofLabel: "Facebook",
@@ -177,8 +177,8 @@ export const PROJECTS: Project[] = [
     kind: "School website and reports portal",
     description: "A school reports portal with role-based access and virus-scanned uploads.",
     tags: ["Laravel", "Inertia", "React", "Tailwind", "MySQL", "Docker"],
-    repoVisibility: "public",
-    repoUrl: "https://github.com/jeromeestebanofficial/digi-dining",
+    repoVisibility: "private",
+    privateNote: "Private repository",
   },
   {
     slug: "x-cleaner",
