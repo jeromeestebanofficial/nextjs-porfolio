@@ -1,7 +1,9 @@
 name: SNHS screenshot (temporary)
 
 on:
-  workflow_dispatch:
+  push:
+    branches: ["update/snhs-project-link"]
+    paths: [".github/workflows/snhs-screenshot.yml"]
 
 permissions:
   contents: write
