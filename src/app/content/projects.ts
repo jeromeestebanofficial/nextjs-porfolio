@@ -176,7 +176,7 @@ export const PROJECTS: Project[] = [
     title: "Sibul National High School portal",
     kind: "School website and reports portal",
     description: "A school reports portal with role-based access and virus-scanned uploads.",
-    tags: ["Laravel", "Inertia", "React", "Tailwind", "MySQL", "Docker"],
+    tags: ["Laravel", "Inertia", "React", "Tailwind", "MySQL", "Docker"], websiteUrl: "https://snhs-production-elaiwt.laravel.cloud", images: ["/projects/snhs.svg"],
     repoVisibility: "private",
     privateNote: "Private repository",
   },
