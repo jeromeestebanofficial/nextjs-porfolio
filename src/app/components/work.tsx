@@ -2,33 +2,36 @@
 
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
-import { useState, type MouseEventHandler } from "react";
-import { FEATURED, MORE, screenLabel, type Project } from "../content/projects";
+import { useRef, useState } from "react";
+import { FEATURED, MORE, type Project } from "../content/projects";
 import { Gallery } from "./gallery";
-import { Reveal } from "./reveal";
 
-function ProjectLinks({ project }: { project: Project }) {
-  const proofLabel = project.proofLabel ?? "See more";
+function ProjectLinks({ project, onOpen }: { project: Project; onOpen?: () => void }) {
   return (
     <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px]">
+      {onOpen && project.images?.length ? (
+        <button type="button" onClick={onOpen} className="link-arrow min-h-11">
+          View {project.images.length === 1 ? "screen" : `${project.images.length} screens`}
+        </button>
+      ) : null}
       {project.websiteUrl ? (
-        <a href={project.websiteUrl} target="_blank" rel="noreferrer" aria-label={`Visit site: ${project.name}`} className="link-arrow min-h-11">
+        <a href={project.websiteUrl} target="_blank" rel="noreferrer" className="link-arrow min-h-11">
           Visit site <ArrowUpRight aria-hidden className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
         </a>
       ) : null}
       {project.repoUrl ? (
-        <a href={project.repoUrl} target="_blank" rel="noreferrer" aria-label={`Source: ${project.name}`} className="link-arrow min-h-11">
+        <a href={project.repoUrl} target="_blank" rel="noreferrer" className="link-arrow min-h-11">
           Source <ArrowUpRight aria-hidden className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
         </a>
       ) : null}
       {project.proofUrl ? (
-        <a href={project.proofUrl} target="_blank" rel="noreferrer" aria-label={`${proofLabel}: ${project.name}`} className="link-arrow min-h-11">
-          {proofLabel} <ArrowUpRight aria-hidden className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
+        <a href={project.proofUrl} target="_blank" rel="noreferrer" className="link-arrow min-h-11">
+          {project.proofLabel ?? "See more"} <ArrowUpRight aria-hidden className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
         </a>
       ) : null}
       {project.testingUrl ? (
-        <a href={project.testingUrl} target="_blank" rel="noreferrer" aria-label={`Google Play closed testing: ${project.name}`} className="link-arrow min-h-11">
-          Google Play closed testing <ArrowUpRight aria-hidden className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
+        <a href={project.testingUrl} target="_blank" rel="noreferrer" className="link-arrow min-h-11">
+          Google Play closed testing <ArrowUpRight aria-hidden size={14} />
         </a>
       ) : null}
       {project.repoVisibility === "private" && project.privateNote ? (
@@ -40,107 +43,92 @@ function ProjectLinks({ project }: { project: Project }) {
 
 function ProjectCard({
   project,
-  number,
   onOpen,
 }: {
   project: Project;
-  number: number;
-  onOpen: MouseEventHandler<HTMLButtonElement>;
+  onOpen: () => void;
 }) {
   const cover = project.images?.[0];
-  const count = project.images?.length ?? 0;
-  const screens = `View ${count} ${count === 1 ? "screen" : "screens"}`;
 
   return (
-    <Reveal>
-      <article id={project.slug}>
-        {cover ? (
-          <button
-            type="button"
-            onClick={onOpen}
-            aria-label={`${screens}: ${project.name}`}
-            aria-haspopup="dialog"
-            className="group relative block aspect-[16/11] w-full overflow-hidden rounded-[18px] bg-well ring-1 ring-line"
-          >
+    <div>
+      <article id={project.slug} className="grid items-center gap-7 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
+        <button
+          type="button"
+          onClick={onOpen}
+          aria-haspopup="dialog"
+          aria-label={`Open ${project.name} screens`}
+          className="group project-cover"
+        >
+          {cover ? (
             <Image
               src={cover}
-              alt={`${project.name}: ${screenLabel(cover)}`}
+              alt=""
               fill
-              sizes="(min-width: 1024px) 46vw, 92vw"
-              className="object-cover object-[0%_0%] transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+              sizes="(min-width: 1024px) 54vw, 92vw"
+              className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
             />
-            <span className="absolute bottom-3 left-3 rounded-[8px] bg-sheet px-3 py-2 text-sm font-medium text-ink shadow-[var(--shadow-float)] transition-transform duration-150 group-hover:-translate-y-0.5 motion-reduce:transform-none motion-reduce:transition-none">
-              {screens}
-            </span>
-          </button>
-        ) : null}
+          ) : null}
+        </button>
 
-        <div className="mt-6 grid grid-cols-[1fr_auto] items-baseline gap-x-4">
+        <div>
           <h3 className="t-h3">{project.name}</h3>
-          <span className="font-mono text-[13px] tabular-nums text-muted">
-            {String(number).padStart(2, "0")}
-          </span>
-          <p className="col-span-2 mt-1 text-[15px] font-medium text-muted">{project.kind}</p>
-        </div>
-        <p className="mt-4 max-w-[52ch] text-[15.5px] leading-relaxed text-ink-2">{project.description}</p>
-        <p className="mt-4 font-mono text-[13px] leading-relaxed text-muted">{project.tags.join("  ·  ")}</p>
-        <div className="mt-5">
-          <ProjectLinks project={project} />
+          <p className="mt-2 font-semibold text-accent">{project.kind}</p>
+          <p className="mt-4 max-w-[52ch] text-[15.5px] leading-relaxed text-ink-2">{project.description}</p>
+          <p className="mt-4 font-mono text-[12px] leading-relaxed text-muted">{project.tags.join("  ·  ")}</p>
+          <div className="mt-5">
+            <ProjectLinks project={project} onOpen={onOpen} />
+          </div>
         </div>
       </article>
-    </Reveal>
+    </div>
   );
 }
 
 export function Work() {
-  const [open, setOpen] = useState<{ project: Project; index: number; trigger: HTMLButtonElement } | null>(null);
+  const trigger = useRef<HTMLElement | null>(null);
+  const [open, setOpen] = useState<{ project: Project; index: number } | null>(null);
 
   return (
-    <section id="work" aria-labelledby="work-title" className="sheet px-5 py-16 sm:px-8 md:px-12 md:py-24">
-      <Reveal>
-        <div className="grid gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <p className="t-label">Work</p>
-            <h2 id="work-title" className="t-h2 mt-4 max-w-[16ch]">
-              Selected projects, 2019 to now.
-            </h2>
-          </div>
-          <p className="t-lead self-end lg:col-span-5">
-            Client systems, products and a capstone, each shown with screens from the running app.
-            Most of the code is private, so open any project to look through its screens.
-          </p>
+    <section id="work" aria-labelledby="work-title" className="sheet">
+      <div>
+        <div className="flex flex-wrap items-baseline justify-between gap-4">
+          <h2 id="work-title" className="t-h2">Selected work</h2>
+          <a href="#more" className="link-arrow min-h-11">More projects ↓</a>
         </div>
-      </Reveal>
+      </div>
 
-      <div className="mt-14 grid gap-x-10 gap-y-16 md:mt-20 lg:grid-cols-2 lg:gap-y-20">
-        {FEATURED.map((project, i) => (
+      <div className="mt-10 grid gap-16 md:gap-24">
+        {FEATURED.map((project) => (
           <ProjectCard
             key={project.slug}
             project={project}
-            number={i + 1}
-            onOpen={(event) => setOpen({ project, index: 0, trigger: event.currentTarget })}
+            onOpen={() => {
+              trigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+              setOpen({ project, index: 0 });
+            }}
           />
         ))}
       </div>
 
-      <Reveal className="mt-20 md:mt-28">
-        <h3 id="more" className="text-[17px] font-semibold tracking-[-0.02em]">More projects</h3>
-        <ul className="mt-5">
+      <div className="mt-20 md:mt-28">
+        <h3 id="more" className="t-h3">More projects</h3>
+        <ul className="mt-8">
           {MORE.map((project, i) => (
             <li
               key={project.slug}
               className="grid gap-x-8 gap-y-2 border-t border-line py-6 md:grid-cols-[40px_minmax(0,1fr)_minmax(0,1.4fr)] lg:grid-cols-[40px_minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,1fr)]"
             >
-              <span className="font-mono text-[13px] tabular-nums text-muted md:pt-1">
+              <span className="font-mono text-[12px] tabular-nums text-muted md:pt-1">
                 {String(FEATURED.length + i + 1).padStart(2, "0")}
               </span>
               <div>
-                <h4 className="text-[16px] font-semibold tracking-[-0.02em]">{project.name}</h4>
+                <p className="text-[16px] font-semibold tracking-[-0.02em]">{project.name}</p>
                 <p className="text-[14px] text-muted">{project.kind}</p>
               </div>
               <div>
                 <p className="text-[15px] leading-relaxed text-ink-2">{project.description}</p>
-                <p className="mt-2 font-mono text-[13px] text-muted">{project.tags.join("  ·  ")}</p>
+                <p className="mt-2 font-mono text-[12px] text-muted">{project.tags.join("  ·  ")}</p>
               </div>
               <div className="md:col-start-3 lg:col-start-auto lg:justify-self-end lg:pt-0.5">
                 <ProjectLinks project={project} />
@@ -148,14 +136,14 @@ export function Work() {
             </li>
           ))}
         </ul>
-      </Reveal>
+      </div>
 
       <Gallery
         project={open?.project ?? null}
         index={open?.index ?? 0}
         onIndexChange={(index) => setOpen((current) => (current ? { ...current, index } : current))}
         onClose={() => {
-          open?.trigger.focus({ preventScroll: true });
+          trigger.current?.focus({ preventScroll: true });
           setOpen(null);
         }}
       />

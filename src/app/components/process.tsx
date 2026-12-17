@@ -1,5 +1,3 @@
-import { Reveal } from "./reveal";
-
 const STEPS = [
   {
     title: "Observe",
@@ -21,47 +19,21 @@ const STEPS = [
 
 export function Process() {
   return (
-    <section
-      id="process"
-      aria-labelledby="process-title"
-      className="sheet sheet-corner px-5 py-16 sm:px-8 md:px-12 md:py-24"
-    >
-      <Reveal>
-        <div className="grid gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <p className="t-label">How I work</p>
-            <h2 id="process-title" className="t-h2 mt-4 max-w-[14ch]">
-              Four steps, the same on every project.
-            </h2>
-          </div>
-          <p className="t-lead self-end lg:col-span-5">
-            Small or large, the work moves through the same loop. It keeps scope honest and keeps
-            surprises early, where they are cheap.
-          </p>
-        </div>
-      </Reveal>
-
-      <Reveal delay={0.05}>
-        <ol className="relative mt-14 grid gap-10 md:mt-20 md:grid-cols-4 md:gap-8 md:before:absolute md:before:inset-x-0 md:before:top-[5px] md:before:h-px md:before:bg-line">
+    <section id="process" aria-labelledby="process-title" className="sheet grid gap-10 lg:grid-cols-2">
+      <h2 id="process-title" className="t-h2">How I work</h2>
+      <div>
+        <ol>
           {STEPS.map((step, i) => (
-            <li key={step.title} className="relative grid grid-cols-[28px_1fr] gap-x-3 md:block">
-              <span
-                aria-hidden
-                className={`relative mt-[1px] block h-[11px] w-[11px] rounded-full ring-4 ring-sheet ${
-                  i === STEPS.length - 1 ? "bg-accent" : "bg-ink"
-                }`}
-              />
-              <div className="md:mt-6">
-                <p className="font-mono text-[13px] tabular-nums text-muted">
-                  {String(i + 1).padStart(2, "0")}
-                </p>
-                <h3 className="mt-2 text-[19px] font-semibold tracking-[-0.025em]">{step.title}</h3>
-                <p className="mt-2 max-w-[32ch] text-[15px] leading-relaxed text-ink-2">{step.body}</p>
+            <li key={step.title} className="flex gap-6 border-b border-line py-6 first:pt-0">
+              <span className="font-mono text-accent">0{i + 1}</span>
+              <div>
+                <h3 className="text-2xl">{step.title}</h3>
+                <p className="mt-2 text-ink-2">{step.body}</p>
               </div>
             </li>
           ))}
         </ol>
-      </Reveal>
+      </div>
     </section>
   );
 }

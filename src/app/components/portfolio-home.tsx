@@ -18,7 +18,7 @@ export function PortfolioHome() {
         Skip to content
       </a>
       <SiteNav />
-      <main id="main-content" tabIndex={-1} className="mx-auto flex max-w-[1400px] flex-col gap-3 p-3 md:gap-4 md:p-4">
+      <main id="main-content" tabIndex={-1}>
         <Hero />
         <Work />
         <About />
@@ -26,9 +26,7 @@ export function PortfolioHome() {
         <Process />
         <Contact />
       </main>
-      <div className="mx-auto max-w-[1400px] px-3 pb-3 md:px-4 md:pb-4">
-        <SiteFooter />
-      </div>
+      <SiteFooter />
     </MotionProvider>
   );
 }

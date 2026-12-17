@@ -1,18 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
+const chakra = localFont({ src: "./fonts/chakra-light.ttf", variable: "--font-chakra", weight: "300" });
+const inter = localFont({ src: "./fonts/inter-latin.woff2", variable: "--font-inter" });
+const geistMono = localFont({ src: "./fonts/geist-mono-latin.woff2", variable: "--font-geist-mono" });
+const space = localFont({ src: "./fonts/space-grotesk-latin.woff2", variable: "--font-space" });
 
 const description =
   "Jerome Esteban is a full-stack developer building clean, fast web apps end to end. Explore projects including Tuluyan, a student housing finder in the Philippines.";
@@ -42,7 +35,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#f2f1ee",
+  themeColor: "#f9ebd5",
 };
 
 export default function RootLayout({
@@ -52,7 +45,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} ${geistMono.variable} antialiased`}>{children}</body>
+      <body className={`${chakra.variable} ${space.variable} ${inter.variable} ${geistMono.variable} antialiased`}>{children}</body>
     </html>
   );
 }

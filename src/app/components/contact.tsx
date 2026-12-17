@@ -3,7 +3,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { CONTACT } from "../content/projects";
-import { Reveal } from "./reveal";
 
 const SERVICES = [
   { value: "Web & App Development", hint: "A new product, a rebuild or a feature" },
@@ -138,7 +137,7 @@ function ContactForm() {
 
   if (status === "sent") {
     return (
-      <div className="rounded-[20px] bg-well p-6 md:p-8" role="status">
+      <div className="border border-ink rounded-md bg-well p-6 md:p-8" role="status">
         <span className="grid h-10 w-10 place-items-center rounded-full bg-success-tint text-success">
           <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
             <path d="M5 10.5l3.2 3L15 7" strokeLinecap="round" strokeLinejoin="round" />
@@ -158,7 +157,7 @@ function ContactForm() {
   }
 
   return (
-    <form onSubmit={submit} noValidate={step === 1} className="min-w-0 rounded-[20px] bg-well p-5 sm:p-6 md:p-8">
+    <form onSubmit={submit} noValidate={step === 1} className="min-w-0 border border-ink rounded-md bg-well p-5 sm:p-6 md:p-8">
       <div className="flex items-center justify-between gap-4">
         <p className="font-mono text-[13px] tabular-nums text-muted">Step {step} of 3</p>
         <div className="flex gap-1.5" aria-hidden>
@@ -191,7 +190,7 @@ function ContactForm() {
                     return (
                       <label
                         key={option.value}
-                        className={`flex cursor-pointer items-center gap-3.5 rounded-[12px] bg-sheet px-4 py-3.5 transition-shadow duration-150 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent ${
+                        className={`flex cursor-pointer items-center gap-3.5 rounded-md bg-sheet px-4 py-3.5 transition-shadow duration-150 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent ${
                           checked ? "shadow-[inset_0_0_0_1.5px_var(--color-ink)]" : "shadow-[inset_0_0_0_1px_var(--color-line)] hover:shadow-[inset_0_0_0_1px_var(--color-line-strong)]"
                         }`}
                       >
@@ -339,12 +338,11 @@ function ContactForm() {
 
 export function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="sheet px-5 py-16 sm:px-8 md:px-12 md:py-24">
+    <section id="contact" aria-labelledby="contact-title" className="sheet">
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
-        <Reveal className="min-w-0 lg:col-span-5">
-          <p className="t-label">Contact</p>
-          <h2 id="contact-title" className="t-h2 mt-4 max-w-[12ch]">
-            Let&apos;s build something <span className="mark">together</span>.
+        <div className="min-w-0 lg:col-span-5">
+          <h2 id="contact-title" className="t-h2 max-w-[12ch]">
+            Tell me about your <span className="mark">project.</span>
           </h2>
           <p className="t-lead mt-6 max-w-[40ch]">
             Pick what you need and a time that suits you. I&apos;ll reply by email to confirm. If you
@@ -371,11 +369,11 @@ export function Contact() {
               </div>
             ))}
           </dl>
-        </Reveal>
+        </div>
 
-        <Reveal className="lg:col-span-6 lg:col-start-7" delay={0.06}>
+        <div className="lg:col-span-6 lg:col-start-7">
           <ContactForm />
-        </Reveal>
+        </div>
       </div>
     </section>
   );
